@@ -6,12 +6,11 @@ import { NavDirectionProvider } from "@/components/navigation/NavDirectionProvid
 import { PageTransition } from "@/components/navigation/PageTransition";
 import { canonicalPath } from "@/components/navigation/nav-direction";
 import { FIGMA_SHELL_BG, FIGMA_SOLID_PAGE_BG, isSolidPageBg } from "@/lib/figma-backgrounds";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 
 const HOME_SCROLL_PAD =
-  "pb-[calc(94px+env(safe-area-inset-bottom)+16px)]";
+  "pb-[calc(103px+env(safe-area-inset-bottom)+16px)]";
 const PAGE_PAD = "pb-[max(20px,env(safe-area-inset-bottom))]";
 
 function ShellFrame({ children }: { children: ReactNode }) {
@@ -25,16 +24,6 @@ function ShellFrame({ children }: { children: ReactNode }) {
           backgroundImage: FIGMA_SHELL_BG,
         }}
       >
-        <div className="pointer-events-none absolute top-[156px] left-1/2 size-[441px] -translate-x-1/2 opacity-25">
-          <Image
-            src="/images/bg-glow.webp"
-            alt=""
-            fill
-            sizes="441px"
-            className="object-cover"
-            priority
-          />
-        </div>
         {children}
       </div>
     </div>

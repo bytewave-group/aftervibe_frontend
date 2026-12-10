@@ -16,14 +16,14 @@ export function ProfileIdentity({
   const t = useTranslations();
 
   return (
-    <section className="anim-fade-up flex items-center px-6 pt-[28px]">
+    <section className="anim-fade-up flex items-center pt-[15px] pr-[24px] pl-[24px]">
       <TierAvatar avatar={profile.avatar} tier={tier} />
 
       <div className="ml-[21px] min-w-0 flex-1">
         <p className="truncate text-[16px] leading-none font-bold text-white">
           {profile.username}
         </p>
-        <p className="mt-[5px] truncate text-[14px] leading-none font-normal text-white">
+        <p className="mt-[7px] truncate text-[14px] leading-none font-normal text-[#a6a0a3]">
           {t("profile.userId", { id: profile.id })}
         </p>
       </div>

@@ -37,6 +37,7 @@ export function InventoryPageClient({ initialData }: { initialData: InventoryDat
         <InventorySection
           key={section.key}
           title={section.title}
+          muted={section.muted}
           className={index === 0 ? "mt-[36px]" : "mt-[25px]"}
         >
           {section.items.length === 0 ? (
@@ -63,17 +64,20 @@ export function InventoryPageClient({ initialData }: { initialData: InventoryDat
 
 function InventorySection({
   title,
+  muted = false,
   className = "mt-[36px]",
   children,
 }: {
   title: string;
+  muted?: boolean;
   className?: string;
   children: ReactNode;
 }) {
   return (
     <section className={className}>
       <h2 className="pl-[11px] text-[20px] leading-[23px] font-bold text-white">{title}</h2>
-      <div className="mt-[15px] h-px w-full bg-[#565656]" />
+      {/* Figma 279:620: red rule under live sections, grey 3px rule under 已过期. */}
+      <div className="mt-[15px] h-[3px] w-full" style={{ background: muted ? "#555555" : "#da2220" }} />
       <div className="mt-[15px]">{children}</div>
     </section>
   );
@@ -90,12 +94,14 @@ function InventoryCard({
 }) {
   const { t } = useLocale();
   const range = formatSlashDateRange(item.storedAt, item.expiresAt);
-  const nameColor = muted ? "text-[#565656]" : "text-white";
-  const qtyColor = muted ? "text-[#565656]" : "text-white";
-  const codeText = muted ? "text-[#1F1F1F]" : "text-white";
+  const nameColor = muted ? "text-[#555555]" : "text-white";
+  const dateColor = muted ? "text-[#555555]" : "text-[#a6a0a3]";
+  const qtyColor = muted ? "text-[#555555]" : "text-white";
+  const codeText = muted ? "text-[#1e1e1e]" : "text-white";
 
   return (
-    <li className="relative flex h-[93px] items-center rounded-[10px] border border-[#565656] bg-[#1F1F1F] pr-6 pl-1.5">
+    <li className="relative flex h-[93px] items-center rounded-[10px] pr-[25px] pl-[6px]"
+      style={{ background: "#181316" }}>
       <div className="relative size-20 shrink-0 overflow-hidden rounded-[5px] bg-[#2a2a2a]">
         <SafeImage
           src={item.image}
@@ -109,13 +115,14 @@ function InventoryCard({
         <div className="flex items-center gap-[13px]">
           <p className={`truncate text-[14px] leading-4 font-bold ${nameColor}`}>{name}</p>
           {item.code ? (
-            <span className="flex h-4 shrink-0 items-center rounded-full bg-[#565656] px-2 text-[10px] leading-[11px]">
+            <span className="flex h-4 shrink-0 items-center rounded-full px-2 text-[10px] leading-[11px]"
+              style={{ background: muted ? "#555555" : "#da2220" }}>
               <span className={codeText}>{t("inventory.code", { code: item.code })}</span>
             </span>
           ) : null}
         </div>
         {range ? (
-          <p className={`mt-2.5 truncate text-[10px] leading-[11px] ${nameColor}`}>{range}</p>
+          <p className={`mt-2.5 truncate text-[10px] leading-[11px] ${dateColor}`}>{range}</p>
         ) : null}
       </div>
       <p className={`ml-3 shrink-0 text-[20px] leading-[23px] font-bold tabular-nums ${qtyColor}`}>

@@ -37,10 +37,10 @@
     "marqueeCharm": "✨ 魅力榜一:",
     "marqueeEmpty": "暂无",
     "actions": {
-      "checkin": "签到",
-      "spin": "转盘",
-      "mall": "商城",
-      "inventory": "库存"
+      "checkin": "每日签到",
+      "spin": "幸运转盘",
+      "mall": "积分商城",
+      "inventory": "仓库库存"
     },
     "rankings": {
       "title": "今夜榜单",
@@ -55,31 +55,32 @@
       "gift": "礼物"
     },
     "events": {
-      "title": "活动",
+      "title": "近日活动",
       "empty": "暂无活动",
       "hot": "热门",
       "cardAria": "{title}，{schedule}"
     }
   },
   "profile": {
-    "title": "个人资料",
+    "title": "个人主页",
     "userId": "用户ID：{id}",
     "qrAria": "我的二维码",
     "qrTitle": "我的二维码",
     "qrHint": "到柜台出示此码",
     "qrUnavailable": "暂时无法生成二维码",
-    "balance": "余额",
+    "balance": "钱包",
     "recharge": "充值",
-    "other": "其他",
+    "other": "更多功能",
     "history": "历史记录",
     "receivedGifts": "收到的礼物",
     "editProfile": "编辑个人资料",
     "language": "语言",
-    "logout": "登出",
+    "logout": "退出账号",
     "logoutConfirmTitle": "确定退出登录？",
     "logoutConfirm": "确定",
     "loadError": "无法加载个人资料，请稍后重试。",
-    "poweredBy": "Powered by"
+    "poweredBy": "Powered by",
+    "changeLanguage": "更换语言"
   },
   "login": {
     "title": "登录",
@@ -125,7 +126,7 @@
     "rewardNone": "谢谢参与"
   },
   "register": {
-    "title": "注册",
+    "title": "创建账号",
     "usernamePlaceholder": "输入用户名称",
     "passwordPlaceholder": "输入密码",
     "confirmPlaceholder": "确认密码",
@@ -135,10 +136,10 @@
     "sendingOtp": "发送中…",
     "resendOtp": "{n}s",
     "countryAria": "区号",
-    "submit": "注册账号",
+    "submit": "创建",
     "submitting": "注册中…",
     "switchAction": "登录账号",
-    "switchHint": "已拥有账号",
+    "switchHint": "回想起账号了？",
     "otpSent": "验证码已发送",
     "errorMissing": "请填写全部资料。",
     "errorPasswordMatch": "两次输入的密码不一致。",
@@ -406,7 +407,7 @@
     "customerMissing": "找不到这位顾客，请返回重新选择。"
   },
   "recharge": {
-    "title": "充值详情",
+    "title": "充值",
     "packages": "充值套餐",
     "diamonds": "钻石",
     "pay": "充值",
@@ -429,6 +430,7 @@
     "resultPaidTitle": "充值成功",
     "resultFailedTitle": "支付未完成",
     "resultBalance": "当前余额 {n} 钻石",
-    "resultOk": "确定"
+    "resultOk": "确定",
+    "detailsTitle": "充值详情"
   }
 }

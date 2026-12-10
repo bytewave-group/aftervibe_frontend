@@ -1,5 +1,6 @@
 "use client";
 
+import { AUTH_FIELD_BOX, AUTH_INPUT, AUTH_SUBMIT_CLASS, AUTH_SUBMIT_STYLE, AuthFieldIcon } from "@/components/auth/authStyles";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { useTranslations } from "@/i18n/locale-provider";
 import { isDevMockEnabled } from "@/lib/mock/devMode";
@@ -13,8 +14,6 @@ const ERROR_KEYS: Record<string, string> = {
   network: "login.errorNetwork",
 };
 
-const fieldClass =
-  "h-[44px] w-full rounded-[10px] border border-[#5a5a5a] bg-[#1a1a1a] px-4 text-[14px] text-white outline-none placeholder:text-white/35 focus:border-white/50";
 
 export function AuthLoginForm({ redirectTo }: { redirectTo: string }) {
   const t = useTranslations();
@@ -48,33 +47,39 @@ export function AuthLoginForm({ redirectTo }: { redirectTo: string }) {
   };
 
   return (
-    <form onSubmit={(event) => void onSubmit(event)} className="mt-5 flex flex-col">
+    <form onSubmit={(event) => void onSubmit(event)} className="mt-[15px] flex flex-col">
       <label className="sr-only" htmlFor="auth-login-phone">
         {t("login.phone")}
       </label>
-      <input
-        id="auth-login-phone"
-        name="phone"
-        type="tel"
-        inputMode="tel"
-        autoComplete="tel"
-        required
-        placeholder={t("login.phonePlaceholder")}
-        className={fieldClass}
-      />
+      <div className={`${AUTH_FIELD_BOX}`}>
+        <AuthFieldIcon name="phone" />
+        <input
+          id="auth-login-phone"
+          name="phone"
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          required
+          placeholder={t("login.phonePlaceholder")}
+          className={AUTH_INPUT}
+        />
+      </div>
 
       <label className="sr-only" htmlFor="auth-login-password">
         {t("login.password")}
       </label>
-      <input
-        id="auth-login-password"
-        name="password"
-        type="password"
-        autoComplete="current-password"
-        required
-        placeholder={t("login.passwordPlaceholder")}
-        className={`${fieldClass} mt-3`}
-      />
+      <div className={`${AUTH_FIELD_BOX} mt-[16px]`}>
+        <AuthFieldIcon name="lock" />
+        <input
+          id="auth-login-password"
+          name="password"
+          type="password"
+          autoComplete="current-password"
+          required
+          placeholder={t("login.passwordPlaceholder")}
+          className={AUTH_INPUT}
+        />
+      </div>
 
       {/* TODO: /forgot-password has no page yet.
       <a
@@ -94,7 +99,8 @@ export function AuthLoginForm({ redirectTo }: { redirectTo: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="anim-press anim-btn-shimmer mt-5 flex h-[44px] w-full items-center justify-center rounded-[10px] bg-[#d01f25] text-[16px] leading-none font-bold text-white disabled:opacity-70"
+        className={AUTH_SUBMIT_CLASS}
+        style={AUTH_SUBMIT_STYLE}
       >
         {pending ? t("login.submitting") : t("login.submit")}
       </button>

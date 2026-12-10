@@ -38,9 +38,9 @@
     "marqueeEmpty": "No ranking yet",
     "actions": {
       "checkin": "Check-in",
-      "spin": "Spin",
+      "spin": "Lucky Spin",
       "mall": "Mall",
-      "inventory": "Items"
+      "inventory": "Inventory"
     },
     "rankings": {
       "title": "Tonight's board",
@@ -55,7 +55,7 @@
       "gift": "Gifts"
     },
     "events": {
-      "title": "Events",
+      "title": "Upcoming Events",
       "empty": "No upcoming events",
       "hot": "HOT",
       "cardAria": "{title}, {schedule}"
@@ -68,9 +68,9 @@
     "qrTitle": "My QR code",
     "qrHint": "Show this code at the counter",
     "qrUnavailable": "A QR code is not available yet",
-    "balance": "Balance",
+    "balance": "Wallet",
     "recharge": "Top up",
-    "other": "Other",
+    "other": "More",
     "history": "History",
     "receivedGifts": "Received gifts",
     "editProfile": "Edit profile",
@@ -79,7 +79,8 @@
     "logoutConfirmTitle": "Log out?",
     "logoutConfirm": "Log out",
     "loadError": "Could not load your profile. Please try again shortly.",
-    "poweredBy": "Powered by"
+    "poweredBy": "Powered by",
+    "changeLanguage": "Language"
   },
   "login": {
     "title": "Log in",
@@ -429,6 +430,7 @@
     "resultPaidTitle": "Top-up successful",
     "resultFailedTitle": "Payment not completed",
     "resultBalance": "Balance: {n} diamonds",
-    "resultOk": "OK"
+    "resultOk": "OK",
+    "detailsTitle": "Top-up details"
   }
 }

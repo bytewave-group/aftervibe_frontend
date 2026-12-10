@@ -245,10 +245,12 @@ export function RechargePageClient({
         right={<HeaderDiamondBalance amount={data.balance.available} />}
       />
       <PageMain>
-        <div className="px-6 pt-5 pb-4">
+        <div className="px-[24px] pt-[20px] pb-4">
+          {/* Figma 279:719 充值详情 section (the 充值方式 / 选择银行 pickers have no backend counterpart yet). */}
+          <h2 className="-ml-[8px] text-[20px] leading-[23px] font-bold text-white">{t("recharge.detailsTitle")}</h2>
           <label
             htmlFor="recharge-amount"
-            className="block text-[14px] leading-none font-medium text-white"
+            className="mt-[20px] block text-[14px] leading-[12px] font-normal text-white"
           >
             {t("recharge.amountLabel", amountVars)}
           </label>
@@ -261,7 +263,7 @@ export function RechargePageClient({
             onBlur={() => setAmountTouched(true)}
             placeholder={t("recharge.amountPlaceholder", amountVars)}
             aria-invalid={amountError}
-            className="mt-3 h-[48px] w-full rounded-[14px] border border-[#5a5a5a] bg-[#2a2a2a] px-4 text-[15px] text-white outline-none placeholder:text-white/35 focus:border-white/50"
+            className="mt-[10px] h-[50px] w-full rounded-[10px] border border-solid border-[#da2220] bg-[#181316] px-[18px] text-[15px] text-white outline-none placeholder:text-[#a6a0a3]"
           />
           {amountError ? (
             <p className="mt-2 text-[12px] leading-snug font-bold text-[#f0454a]" role="alert">
@@ -305,7 +307,7 @@ export function RechargePageClient({
           ) : data.packages.length === 0 ? (
             <p className="mt-5 text-[13px] text-white/50">{t("recharge.empty")}</p>
           ) : (
-            <div className="mt-5 grid grid-cols-3 gap-2.5">
+            <div className="mt-[20px] grid grid-cols-3 gap-x-[8px] gap-y-[10px]">
               {data.packages.map((item) => {
                 const isSelected = item.id === selectedId;
                 return (
@@ -313,26 +315,15 @@ export function RechargePageClient({
                     key={item.id}
                     type="button"
                     onClick={() => onSelectCard(item)}
-                    className={`anim-press flex min-h-[108px] flex-col items-center justify-center rounded-[14px] px-1.5 py-3 ${
-                      isSelected
-                        ? "bg-[#c62828]"
-                        : "border border-[#5a5a5a] bg-[#252525]"
-                    }`}
+                    className="anim-press flex h-[100px] flex-col items-center justify-center rounded-[10px] px-1.5"
+                    style={{ background: isSelected ? "#da2220" : "#181316" }}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/images/diamond.png"
-                      alt=""
-                      width={28}
-                      height={28}
-                      className="size-7 object-contain"
-                    />
-                    <span className="mt-1.5 text-[16px] leading-none font-bold text-white tabular-nums">
+                    <span className="text-[20px] leading-[23px] font-bold text-white tabular-nums">
                       {formatInt(item.coins)}
                     </span>
                     {item.bonus > 0 ? (
                       <span
-                        className={`mt-1.5 text-[11px] leading-none ${isSelected ? "text-white/85" : "text-white/55"}`}
+                        className={`mt-[2px] text-[15px] leading-[18px] ${isSelected ? "text-white" : "text-[#a6a0a3]"}`}
                       >
                         {t("recharge.bonus", { n: formatInt(item.bonus) })}
                       </span>
@@ -344,12 +335,13 @@ export function RechargePageClient({
           )}
         </div>
       </PageMain>
-      <div className="px-6 pt-2 pb-2">
+      <div className="px-[24px] pt-2 pb-[16px]">
         <button
           type="button"
           disabled={!canSubmit}
           onClick={startPayment}
-          className="anim-press anim-btn-shimmer flex h-[48px] w-full items-center justify-center rounded-full bg-[#c62828] text-[16px] font-bold text-white disabled:opacity-70"
+          className="anim-press anim-btn-shimmer flex h-[50px] w-full items-center justify-center rounded-[37px] text-[20px] font-bold text-white disabled:opacity-70"
+          style={{ backgroundImage: "linear-gradient(90deg, #da2220 0%, #ff263d 50%, #da2220 100%)" }}
         >
           {pending ? t("recharge.starting") : t("recharge.pay")}
         </button>

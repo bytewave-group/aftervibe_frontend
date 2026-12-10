@@ -6,7 +6,7 @@ import { ProfileBodySkeleton } from "@/components/navigation/PageSkeletons";
 import { BalanceCard } from "@/components/profile/BalanceCard";
 import { LogoutButton } from "@/components/profile/LogoutButton";
 import { PoweredByAfterVibe } from "@/components/common/PoweredByAfterVibe";
-import { ProfileHeader } from "@/components/profile/ProfileHeader";
+import { ProfileBackdrop, ProfileHeader } from "@/components/profile/ProfileHeader";
 import { ProfileIdentity } from "@/components/profile/ProfileIdentity";
 import { ProfileSettings } from "@/components/profile/ProfileSettings";
 import { customerTier } from "@/components/profile/tier";
@@ -42,6 +42,7 @@ export function ProfilePanel({ showBack = false }: { showBack?: boolean }) {
 
   return (
     <>
+      <ProfileBackdrop />
       <ProfileHeader showBack={showBack} />
       <PageMain>
         <div className="flex min-h-full flex-col">

@@ -5,6 +5,7 @@ import { useCheckin } from "@/components/checkin/CheckinHost";
 import { useRequireAuth } from "@/components/auth/useRequireAuth";
 import { ForwardLink } from "@/components/navigation/ForwardLink";
 import Image from "next/image";
+import type { CSSProperties, ReactNode } from "react";
 import type { QuickAction } from "@/lib/mock/home";
 
 interface QuickActionsProps {
@@ -12,78 +13,149 @@ interface QuickActionsProps {
   ariaLabel: string;
 }
 
+/**
+ * Figma 279:127 quick-action cards (343:15 / 343:18 / 343:20 / 343:22): 90×93 black cards with a red-tinted
+ * bottom wash, a 30px red-bordered title strip and the artwork placed in the lower part of the card.
+ */
+const ART: Record<
+  QuickAction["id"],
+  { src: string; left: string; top: string; width: string; height: string; wash: string }
+> = {
+  checkin: {
+    src: "/images/voxx/action-checkin.png",
+    left: "19.48%",
+    top: "35.75%",
+    width: "60.8%",
+    height: "58.84%",
+    wash: "#da222059",
+  },
+  spin: {
+    src: "/images/voxx/action-spin.png",
+    left: "18.1%",
+    top: "34.98%",
+    width: "62.71%",
+    height: "60.68%",
+    wash: "#da22204d",
+  },
+  mall: {
+    src: "/images/voxx/action-mall.png",
+    left: "20.94%",
+    top: "36.56%",
+    width: "58.42%",
+    height: "56.53%",
+    wash: "#da222059",
+  },
+  inventory: {
+    src: "/images/voxx/action-inventory.png",
+    left: "21.55%",
+    top: "36.5%",
+    width: "56.4%",
+    height: "54.58%",
+    wash: "#da222059",
+  },
+};
+
+const CARD_CLASS =
+  "anim-press relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-[10px] no-underline";
+
+const CARD_STYLE: CSSProperties = {
+  aspectRatio: "90 / 93",
+  border: "1px solid #2c0706",
+  boxShadow: "0px 4px 4px 0px #65000f80",
+  background: "#000",
+};
+
+function ActionCard({ action, index }: { action: QuickAction & { label: string }; index: number }) {
+  const art = ART[action.id];
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className="anim-bounce-in absolute"
+        style={{
+          left: art.left,
+          top: art.top,
+          width: art.width,
+          height: art.height,
+          animationDelay: `${index * 65}ms`,
+        }}
+      >
+        <Image src={art.src} alt="" fill sizes="56px" className="object-cover" />
+      </span>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{ backgroundImage: `linear-gradient(180deg, #00000000 0%, ${art.wash} 100%)` }}
+      />
+      <span
+        className="relative flex h-[30px] w-full shrink-0 items-center justify-center rounded-t-[10px]"
+        style={{
+          border: "1px solid #da2220",
+          backgroundImage:
+            "linear-gradient(117.4deg, rgba(218, 34, 32, 0.35) 11.2%, rgba(0, 0, 0, 0) 50%, rgba(218, 34, 32, 0.35) 88.8%), linear-gradient(#000, #000)",
+        }}
+      >
+        <span
+          className="text-[12px] leading-none font-bold whitespace-nowrap"
+          style={{
+            backgroundImage: "linear-gradient(180deg, #fff 40%, rgba(218, 34, 32, 0.4) 100%)",
+            WebkitBackgroundClip: "text",
+            backgroundClip: "text",
+            color: "transparent",
+          }}
+        >
+          {action.label}
+        </span>
+      </span>
+    </>
+  );
+}
+
 export function QuickActions({ actions, ariaLabel }: QuickActionsProps) {
   const { openCheckin } = useCheckin();
   const requireAuth = useRequireAuth();
 
-  return (
-    <nav className="mt-[15px] flex items-start justify-between px-[8px]" aria-label={ariaLabel}>
-      {actions.map((action, index) =>
-        action.id === "checkin" ? (
-          <button
-            key={action.id}
-            type="button"
-            className="anim-press flex min-w-0 flex-1 flex-col items-center"
-            onClick={() => {
-              if (requireAuth("/?checkin=1")) {
-                openCheckin();
-              }
-            }}
-          >
-            <ActionIcon action={action} delay={index * 65} />
-            <span className="mt-[8px] whitespace-nowrap text-[14px] leading-none font-bold text-white">
-              {action.label}
-            </span>
-          </button>
-        ) : action.id === "mall" ? (
-          <ForwardLink
-            key={action.id}
-            href={action.href}
-            className="anim-press flex min-w-0 flex-1 flex-col items-center no-underline"
-          >
-            <ActionIcon action={action} delay={index * 65} />
-            <span className="mt-[8px] whitespace-nowrap text-[14px] leading-none font-bold text-white">
-              {action.label}
-            </span>
-          </ForwardLink>
-        ) : (
-          <GuardedLink
-            key={action.id}
-            href={action.href}
-            className="flex min-w-0 flex-1 flex-col items-center no-underline"
-          >
-            <ActionIcon action={action} delay={index * 65} />
-            <span className="mt-[8px] whitespace-nowrap text-[14px] leading-none font-bold text-white">
-              {action.label}
-            </span>
-          </GuardedLink>
-        ),
-      )}
-    </nav>
-  );
-}
+  const card = (action: QuickAction & { label: string }, index: number): ReactNode =>
+    action.id === "checkin" ? (
+      <button
+        key={action.id}
+        type="button"
+        className={CARD_CLASS}
+        style={CARD_STYLE}
+        aria-label={action.label}
+        onClick={() => {
+          if (requireAuth("/?checkin=1")) {
+            openCheckin();
+          }
+        }}
+      >
+        <ActionCard action={action} index={index} />
+      </button>
+    ) : action.id === "mall" ? (
+      <ForwardLink
+        key={action.id}
+        href={action.href}
+        className={CARD_CLASS}
+        style={CARD_STYLE}
+        aria-label={action.label}
+      >
+        <ActionCard action={action} index={index} />
+      </ForwardLink>
+    ) : (
+      <GuardedLink
+        key={action.id}
+        href={action.href}
+        className={CARD_CLASS}
+        style={CARD_STYLE}
+        aria-label={action.label}
+      >
+        <ActionCard action={action} index={index} />
+      </GuardedLink>
+    );
 
-function ActionIcon({ action, delay = 0 }: { action: QuickAction; delay?: number }) {
   return (
-    <span
-      className="anim-bounce-in relative flex size-[45px] items-center justify-center"
-      style={{ animationDelay: `${delay}ms` }}
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={action.background}
-        alt=""
-        width={45}
-        height={45}
-        className="absolute inset-0"
-      />
-      <Image
-        src={action.icon}
-        alt=""
-        width={action.iconWidth}
-        height={action.iconHeight}
-        className="relative z-10"
-      />
-    </span>
+    <nav className="mt-[15px] flex items-start gap-[16px] px-[16px]" aria-label={ariaLabel}>
+      {actions.map(card)}
+    </nav>
   );
 }

@@ -13,8 +13,9 @@ import {
 } from "@/lib/mock/spin";
 import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
 
-const WHEEL_SIZE = 300;
-const RIM_SIZE = 348;
+/** Figma 279:559: 329px wheel inside the 355px light rim. */
+const WHEEL_SIZE = 329;
+const RIM_SIZE = 355;
 /** Smallest wheel on very short screens (px). */
 const RIM_MIN = 200;
 /** Height the header, title, text block and button need besides the wheel (px). */
@@ -52,7 +53,6 @@ function useRimSize(): [(node: HTMLDivElement | null) => void, number] {
 function pct(px: number): string {
   return `${(px / RIM_SIZE) * 100}%`;
 }
-const LIGHT_COUNT = 20;
 
 function prizeLabel(
   t: (key: string, vars?: Record<string, string | number>) => string,
@@ -117,34 +117,7 @@ function usePrefersReducedMotion(): boolean {
 }
 
 const btnClass =
-  "anim-press anim-btn-shimmer flex h-[52px] w-full items-center justify-center rounded-[8px] border-2 border-white bg-[#c62828] text-[18px] leading-none font-bold text-white shadow-[4px_5px_0_0_#3a070c] disabled:opacity-50";
-
-function ArchTitle({ text }: { text: string }) {
-  return (
-    <svg
-      viewBox="0 0 360 78"
-      className="mt-1 h-[72px] w-full max-w-[360px]"
-      aria-hidden="true"
-    >
-      <defs>
-        <path id="spin-arch" d="M 18 70 Q 180 -8 342 70" fill="none" />
-      </defs>
-      <text
-        fill="#e31b23"
-        stroke="#ffffff"
-        strokeWidth="5"
-        paintOrder="stroke"
-        fontSize="24"
-        fontWeight="800"
-        fontFamily="var(--font-noto-sans-sc), 'PingFang SC', 'Noto Sans SC', sans-serif"
-      >
-        <textPath href="#spin-arch" startOffset="50%" textAnchor="middle">
-          {text}
-        </textPath>
-      </text>
-    </svg>
-  );
-}
+  "anim-press anim-btn-shimmer flex h-[50px] w-full items-center justify-center rounded-[37px] bg-[linear-gradient(90deg,#da2220_0%,#ff263d_50%,#da2220_100%)] text-[18px] leading-none font-bold text-white disabled:opacity-50";
 
 /** Placeholder swapped for the emphasised count inside the translated free-spin line. */
 const CHANCE_SLOT = "\u0001";
@@ -243,18 +216,29 @@ export function SpinPageClient({ initialStatus }: { initialStatus: SpinStatus })
   };
 
   return (
-    <div className="relative flex flex-col items-center px-6 pb-8">
+    <div className="relative flex flex-col items-center px-[16px] pb-8">
+      {/* Figma 279:559 stage photo behind the whole screen. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-y-0 left-1/2 z-0 w-full max-w-[440px] -translate-x-1/2"
+        style={{
+          backgroundColor: "#000",
+          backgroundImage: "url(/images/voxx/spin-bg.webp)",
+          backgroundSize: "cover",
+          backgroundPosition: "center top",
+        }}
+      />
       <h2 className="sr-only">{t("spin.tagline")}</h2>
-      <ArchTitle text={t("spin.tagline")} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/voxx/spin-title.webp"
+        alt=""
+        width={272}
+        height={86}
+        className="relative z-10 mt-[4px] h-auto w-[272px]"
+      />
 
-      <div className="relative -mt-3 flex w-full items-center justify-center">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/spin-chevron.png"
-          alt=""
-          className="pointer-events-none absolute left-1/2 top-1/2 w-[170%] max-w-none opacity-45 mix-blend-screen"
-          style={{ transform: "translate(-50%, -46%)" }}
-        />
+      <div className="relative z-10 mt-[20px] flex w-full items-center justify-center">
       <div
         className="relative shrink-0"
         ref={rimRef}
@@ -267,43 +251,12 @@ export function SpinPageClient({ initialStatus }: { initialStatus: SpinStatus })
         }}
       >
         <div
-          className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_50%_40%,#8a1520_0%,#4a0a10_58%,#2a0508_100%)]"
+          className="absolute overflow-hidden rounded-full"
           style={{
-            boxShadow: `0 10px 28px rgba(0,0,0,0.55), inset 0 0 0 ${cq(4)} #2a0508, inset 0 0 0 ${cq(7)} #c9a14a`,
-          }}
-          aria-hidden="true"
-        />
-
-        {Array.from({ length: LIGHT_COUNT }, (_, index) => {
-          const on = index % 2 === 0;
-          const step = 360 / LIGHT_COUNT;
-          return (
-            <span
-              key={index}
-              className="absolute inset-0"
-              style={{ transform: `rotate(${index * step}deg)` }}
-              aria-hidden="true"
-            >
-              <span
-                className={
-                  on
-                    ? "absolute left-1/2 rounded-full bg-[#ffe58a] shadow-[0_0_8px_2px_rgba(255,214,80,0.95)]"
-                    : "absolute left-1/2 rounded-full bg-[#fff7d6] shadow-[0_0_4px_1px_rgba(255,255,255,0.55)]"
-                }
-                style={{
-                  top: pct(11),
-                  width: cq(10),
-                  height: cq(10),
-                  transform: "translate(-50%, -50%)",
-                }}
-              />
-            </span>
-          );
-        })}
-
-        <div
-          className="absolute overflow-hidden rounded-full bg-[conic-gradient(from_-22.5deg,#e31b23_0deg_45deg,#ffffff_45deg_90deg,#e31b23_90deg_135deg,#ffffff_135deg_180deg,#e31b23_180deg_225deg,#ffffff_225deg_270deg,#e31b23_270deg_315deg,#ffffff_315deg_360deg)] shadow-[inset_0_0_0_3px_rgba(80,8,12,0.35)]"
-          style={{
+            // Figma wedges (Ellipse 22–29): #da2220 → #65000f radial fill, gold #fad555 dividers.
+            backgroundImage:
+              "repeating-conic-gradient(from -22.5deg, #fad555 0deg 0.9deg, transparent 0.9deg 45deg), radial-gradient(circle at 50% 50%, #da2220 0%, #65000f 100%)",
+            boxShadow: "inset 0 0 0 1px #fad555",
             width: pct(WHEEL_SIZE),
             height: pct(WHEEL_SIZE),
             left: pct((RIM_SIZE - WHEEL_SIZE) / 2),
@@ -316,7 +269,6 @@ export function SpinPageClient({ initialStatus }: { initialStatus: SpinStatus })
         >
           {status.prizes.map((prize, index) => {
             const angle = index * SLOT_ANGLE;
-            const onRed = index % 2 === 0;
             const image = prize.package?.image;
             return (
               <span
@@ -325,11 +277,7 @@ export function SpinPageClient({ initialStatus }: { initialStatus: SpinStatus })
                 style={{ transform: `rotate(${angle}deg)` }}
               >
                 <span
-                  className={`absolute left-1/2 flex flex-col items-center text-center leading-tight font-bold ${
-                    onRed
-                      ? "text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.45)]"
-                      : "text-[#8b1018]"
-                  }`}
+                  className="absolute left-1/2 flex flex-col items-center text-center leading-tight font-bold text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.55)]"
                   style={{
                     top: `${50 - LABEL_RADIUS * 100}%`,
                     width: cq(76),
@@ -365,39 +313,35 @@ export function SpinPageClient({ initialStatus }: { initialStatus: SpinStatus })
           })}
         </div>
 
-        <div
-          className="absolute left-1/2 z-20"
-          style={{ top: pct(6), width: cq(32), transform: "translateX(-50%)" }}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/voxx/spin-rim.webp"
+          alt=""
           aria-hidden="true"
-        >
-          <svg
-            viewBox="0 0 32 36"
-            fill="none"
-            style={{ display: "block", width: "100%", height: "auto" }}
-          >
-            <path
-              d="M16 34 L2 6 Q16 0 30 6 Z"
-              fill="#c62828"
-              stroke="#ffffff"
-              strokeWidth="2.5"
-              strokeLinejoin="round"
-            />
-            <circle cx="16" cy="12" r="3.2" fill="#ffffff" />
-          </svg>
-        </div>
+          className="pointer-events-none absolute inset-0 z-10 size-full"
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/voxx/spin-pin.webp"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 z-20"
+          style={{ left: "43.06%", width: "13.88%", height: "15.95%" }}
+        />
 
         <div
-          className="absolute top-1/2 left-1/2 z-10 flex items-center justify-center rounded-full bg-[#c62828]"
+          className="absolute top-1/2 left-1/2 z-20 flex items-center justify-center rounded-full"
           style={{
             transform: "translate(-50%, -50%)",
-            width: cq(92),
-            height: cq(92),
-            boxShadow: `0 0 0 ${cq(5)} #ffffff, 0 4px 14px rgba(0,0,0,0.5)`,
+            width: cq(64),
+            height: cq(64),
+            background: "radial-gradient(circle at 50% 40%, #da2220 0%, #65000f 100%)",
+            boxShadow: `0 0 0 ${cq(4)} #fad555, 0 4px 14px rgba(0,0,0,0.5)`,
           }}
         >
           <span
-            className="leading-none font-bold text-white [text-shadow:0_2px_0_rgba(0,0,0,0.25)]"
-            style={{ fontSize: cq(30) }}
+            className="text-center leading-tight font-bold text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.4)]"
+            style={{ fontSize: cq(15) }}
           >
             {t("spin.hub")}
           </span>
@@ -405,9 +349,19 @@ export function SpinPageClient({ initialStatus }: { initialStatus: SpinStatus })
       </div>
       </div>
 
-      <div className="mt-4 w-full max-w-[320px] text-center">
+      <div className="relative z-10 mt-[24px] w-full text-center">
+        {/* Figma 279:999 剩余积分 pill. */}
+        <div className="flex h-[60px] w-full items-center rounded-[100px] border border-solid border-[#da2220] bg-black/40 pr-[25px] pl-[25px] text-left">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/mall-coin.webp" alt="" width={26} height={26} className="size-[26px] shrink-0 object-contain" />
+          <span className="ml-[15px] text-[14px] leading-none text-white">{t("mall.remainingPoints")}</span>
+          <span className="ml-[20px] text-[20px] leading-none font-bold text-white tabular-nums">
+            {status.rewardPoints.toLocaleString("en-US")}
+          </span>
+          <span className="ml-auto text-[12px] leading-none text-[#a6a0a3]">{t("spin.myCoins", { n: status.balance })}</span>
+        </div>
         {status.cost.points != null ? (
-          <p className="text-[16px] leading-none font-bold text-white">
+          <p className="mt-[15px] text-[20px] leading-[23px] font-bold text-white">
             {t("spin.costPoints", { n: status.cost.points })}
           </p>
         ) : null}
@@ -420,7 +374,7 @@ export function SpinPageClient({ initialStatus }: { initialStatus: SpinStatus })
             {t("spin.costCoins", { n: status.cost.coins })}
           </p>
         ) : null}
-        <p className="mt-2 text-[13px] leading-none text-white/90">
+        <p className="mt-[10px] text-[14px] leading-none text-white">
           {status.dailyChances > 0
             ? t(
                 status.freeSpinPeriod === "weekly"
@@ -456,11 +410,6 @@ export function SpinPageClient({ initialStatus }: { initialStatus: SpinStatus })
             {t("spin.paidCap", { n: status.paidSpinsRemaining })}
           </p>
         ) : null}
-        <p className="mt-3 text-[12px] leading-none text-white/65">
-          {t("spin.myCoins", { n: status.balance })}
-          <span className="mx-2 text-white/30">·</span>
-          {t("spin.myPoints", { n: status.rewardPoints })}
-        </p>
       </div>
 
       {error ? (
@@ -469,7 +418,7 @@ export function SpinPageClient({ initialStatus }: { initialStatus: SpinStatus })
         </p>
       ) : null}
 
-      <div className="mt-4 flex w-full max-w-[320px] flex-col gap-3">
+      <div className="relative z-10 mt-[16px] flex w-full flex-col gap-3">
         {status.chances > 0 || paidOptions.length === 0 ? (
           <button
             type="button"

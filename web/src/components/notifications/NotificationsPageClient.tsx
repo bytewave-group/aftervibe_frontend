@@ -45,12 +45,6 @@ function itemBody(item: NotificationItem, t: (key: string, values?: Record<strin
   return item.bodyKey ? t(BODY_KEYS[item.bodyKey]) : item.body;
 }
 
-const TYPE_BG: Record<NotificationItem["type"], string> = {
-  announcement: "bg-[#d01f25]",
-  gift_received: "bg-[#fd54b1]",
-  coins_credited: "bg-[#fda565]",
-  reward_redeemed: "bg-[#ba4df5]",
-};
 
 export function NotificationsPageClient({
   initialData,
@@ -87,17 +81,19 @@ export function NotificationsPageClient({
   };
 
   return (
-    <div className="px-6 pb-8">
-      <div className="mt-4 flex items-center justify-between">
-        <p className="text-[13px] leading-none text-white/70">
+    <div className="px-[13px] pb-8">
+      {/* Figma 279:290: summary line with red dot, then 100px #181316 cards with the calendar glyph. */}
+      <div className="mt-[15px] flex items-center justify-between pr-[11px] pl-[24px]">
+        <p className="flex items-center gap-[9px] text-[15px] leading-[17px] text-white">
           {data.unreadCount > 0
             ? t("notificationsPage.unread", { n: data.unreadCount })
             : t("notificationsPage.allRead")}
+          {data.unreadCount > 0 ? <span className="size-[7px] rounded-full bg-[#ff0000]" /> : null}
         </p>
         {data.unreadCount > 0 ? (
           <button
             type="button"
-            className="anim-press text-[13px] leading-none font-bold text-[#fda565]"
+            className="anim-press text-[13px] leading-none font-bold text-[#da2220]"
             onClick={() => void markAll()}
           >
             {t("notificationsPage.markAll")}
@@ -106,11 +102,11 @@ export function NotificationsPageClient({
       </div>
 
       {data.items.length === 0 ? (
-        <p className="py-10 text-center text-[13px] text-white/50">
+        <p className="py-10 text-center text-[13px] text-[#a6a0a3]">
           {t("notificationsPage.empty")}
         </p>
       ) : (
-        <ul className="anim-stagger mt-4 flex flex-col gap-2">
+        <ul className="anim-stagger mt-[15px] flex flex-col gap-[7px]">
           {data.items.map((item) => {
             const unread = !item.readAt;
             return (
@@ -118,29 +114,27 @@ export function NotificationsPageClient({
                 <button
                   type="button"
                   onClick={() => void openItem(item)}
-                  className={`anim-press flex w-full items-start rounded-[12px] bg-[#242424] px-3 py-3 text-left transition-opacity duration-[var(--motion-base)] ease-[var(--ease-motion)] ${
+                  className={`anim-press flex min-h-[100px] w-full items-center rounded-[10px] py-[20px] pr-[36px] pl-[44px] text-left transition-opacity duration-[var(--motion-base)] ease-[var(--ease-motion)] ${
                     unread ? "" : "opacity-60"
                   }`}
+                  style={{ background: "#181316" }}
                 >
-                  <span
-                    className={`mt-0.5 flex size-[36px] shrink-0 items-center justify-center rounded-full ${TYPE_BG[item.type]}`}
-                  >
-                    <span className="size-2 rounded-full bg-white" />
-                  </span>
-                  <span className="ml-3 min-w-0 flex-1">
-                    <span className="block text-[14px] leading-snug font-bold text-white">
-                      {itemTitle(item, t)}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/images/voxx/icon-notice.svg" alt="" width={32} height={36} className="shrink-0" />
+                  <span className="ml-[32px] min-w-0 flex-1">
+                    <span className="flex items-start justify-between gap-3">
+                      <span className="flex min-w-0 items-center gap-[6px] text-[14px] leading-[16px] font-bold text-white">
+                        <span className="truncate">{itemTitle(item, t)}</span>
+                        {unread ? <span className="size-[6px] shrink-0 rounded-full bg-[#ff0000]" /> : null}
+                      </span>
+                      <span className="shrink-0 text-[12px] leading-[14px] text-white">
+                        {formatRelativeTime(item.createdAt, locale, t)}
+                      </span>
                     </span>
-                    <span className="mt-1 block text-[12px] leading-relaxed text-white/70">
+                    <span className="mt-[7px] line-clamp-2 block text-[12px] leading-[14px] text-[#a6a0a3]">
                       {itemBody(item, t)}
                     </span>
-                    <span className="mt-1.5 block text-[11px] leading-none text-white/40">
-                      {formatRelativeTime(item.createdAt, locale, t)}
-                    </span>
                   </span>
-                  {unread ? (
-                    <span className="mt-1.5 ml-2 size-2 shrink-0 rounded-full bg-[#d01f25]" />
-                  ) : null}
                 </button>
               </li>
             );

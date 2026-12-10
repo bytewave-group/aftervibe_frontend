@@ -18,24 +18,35 @@ import { loadEventsClient } from "@/lib/api/events-client";
 import { loadHomeClient } from "@/lib/api/home-client";
 import type { EventItem } from "@/lib/mock/events";
 import type { HomeData } from "@/lib/mock/home";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 const HOME_LOAD_TIMEOUT_MS = 20000;
 
-function HomeBody({
-  home,
-  events,
-}: {
-  home: HomeData;
-  events: EventItem[];
-}) {
-  const t = useTranslations();
-  const { locale } = useLocale();
+/** Figma 279:127 background: club photo (image 14) faded out by the image 13 mask, 40% → 0 by mid-screen. */
+function HomeBackdrop() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 top-0"
+      style={{
+        aspectRatio: "439 / 780",
+        backgroundImage: "url(/images/voxx/home-bg.webp)",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        WebkitMaskImage: "url(/images/voxx/home-bg-mask.svg)",
+        maskImage: "url(/images/voxx/home-bg-mask.svg)",
+        WebkitMaskSize: "100% 100%",
+        maskSize: "100% 100%",
+        WebkitMaskRepeat: "no-repeat",
+        maskRepeat: "no-repeat",
+      }}
+    />
+  );
+}
 
-  const banners = home.banners.map((banner) => ({
-    ...banner,
-    alt: t("home.bannerAlt"),
-  }));
+function useHomeContent(home: HomeData) {
+  const t = useTranslations();
+
   const marqueeEmpty = t("home.marqueeEmpty");
   const marqueeName = (id: string) =>
     home.marqueeItems.find((item) => item.id === id)?.name || marqueeEmpty;
@@ -53,33 +64,51 @@ function HomeBody({
       nameColor: "pink" as const,
     },
   ];
-  const quickActions = home.quickActions.map((action) => ({
-    ...action,
-    label: t(`home.actions.${action.id}`),
-  }));
   const rankings = home.rankings.map((ranking) => ({
     ...ranking,
     title: t(`home.rankings.${ranking.id}`),
   }));
   const emptyRankings = t("home.rankings.empty");
 
-  const rankingLists = (
-    <div className="flex flex-col gap-[15px]">
+  const rankingLists = (gap: number) => (
+    <div className="flex flex-col" style={{ gap }}>
       {rankings.map((ranking) => (
         <RankingList key={ranking.id} data={ranking} empty={emptyRankings} />
       ))}
     </div>
   );
 
+  return {
+    marquee: <Marquee prefix={t("home.marqueePrefix")} items={marqueeItems} />,
+    rankingLists,
+  };
+}
+
+function HomeBody({
+  home,
+  events,
+  rankings,
+}: {
+  home: HomeData;
+  events: EventItem[];
+  rankings: ReactNode;
+}) {
+  const t = useTranslations();
+  const { locale } = useLocale();
+
+  const banners = home.banners.map((banner) => ({
+    ...banner,
+    alt: t("home.bannerAlt"),
+  }));
+  const quickActions = home.quickActions.map((action) => ({
+    ...action,
+    label: t(`home.actions.${action.id}`),
+  }));
+
   return (
     <div className="anim-content-fade">
       <BannerCarousel banners={banners} />
-      <RankingsHost lists={rankingLists}>
-        <Marquee prefix={t("home.marqueePrefix")} items={marqueeItems} />
-      </RankingsHost>
-      <CheckinHost>
-        <QuickActions actions={quickActions} ariaLabel={t("home.quickActionsAria")} />
-      </CheckinHost>
+      <QuickActions actions={quickActions} ariaLabel={t("home.quickActionsAria")} />
       <EventList
         events={events}
         title={t("home.events.title")}
@@ -90,7 +119,25 @@ function HomeBody({
           t("home.events.cardAria", { title: event.title, schedule })
         }
       />
+      <section className="mt-[23px] px-[24px]" aria-label={t("home.rankings.title")}>
+        {rankings}
+      </section>
     </div>
+  );
+}
+
+function LoadedHome({ home, events }: { home: HomeData; events: EventItem[] }) {
+  const { marquee, rankingLists } = useHomeContent(home);
+
+  return (
+    <RankingsHost lists={rankingLists(15)}>
+      <CheckinHost>
+        <TopBar marquee={marquee} />
+        <PageMain>
+          <HomeBody home={home} events={events} rankings={rankingLists(20)} />
+        </PageMain>
+      </CheckinHost>
+    </RankingsHost>
   );
 }
 
@@ -143,14 +190,17 @@ export function HomeScreen() {
           </div>
         ) : (
           <>
-            {home ? (
-              <TopBar balance={home.balance} foodcourtCustomerId={home.foodcourtCustomerId} />
+            <HomeBackdrop />
+            {home && events ? (
+              <LoadedHome home={home} events={events} />
             ) : (
-              <HomeTopBarSkeleton />
+              <>
+                <HomeTopBarSkeleton />
+                <PageMain>
+                  <HomeBodySkeleton />
+                </PageMain>
+              </>
             )}
-            <PageMain>
-              {home && events ? <HomeBody home={home} events={events} /> : <HomeBodySkeleton />}
-            </PageMain>
           </>
         )
       }

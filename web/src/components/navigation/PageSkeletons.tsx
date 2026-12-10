@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 
 const PAGE_PAD = "pb-[max(20px,env(safe-area-inset-bottom))]";
 const HOME_SCROLL_PAD =
-  "pb-[calc(94px+env(safe-area-inset-bottom)+16px)]";
+  "pb-[calc(103px+env(safe-area-inset-bottom)+16px)]";
 
 export function Bone({ className = "" }: { className?: string }) {
   return (
@@ -67,7 +67,7 @@ function Shell({
 function BottomNavPlaceholder() {
   return (
     <div
-      className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[94px]"
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[103px]"
       aria-hidden="true"
     >
       <BottomNavBarShape />
@@ -279,21 +279,18 @@ export function HomeBodySkeleton() {
 
 export function HomeTopBarSkeleton() {
   return (
-    <header className="relative z-20 px-6 pt-[8px] pb-[31px] [padding-top:max(8px,env(safe-area-inset-top))]">
-      <div className="relative flex h-[49px] items-end justify-between">
-        <Bone className="h-[30px] w-[88px] rounded-[50px]" />
+    <header className="relative z-20 px-[16px] pt-[15px] pb-[15px] [padding-top:max(15px,env(safe-area-inset-top))]">
+      <div className="flex h-[38px] items-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/logo-voxx.png"
+          src="/images/voxx/logo.png"
           alt="VOXX"
-          width={90}
-          height={49}
-          className="pointer-events-none absolute top-0 left-1/2 h-[49px] w-[90px] -translate-x-1/2 object-contain"
+          width={70}
+          height={38}
+          className="pointer-events-none ml-[19px] h-[38px] w-[70px] shrink-0 object-cover"
         />
-        <div className="mb-[3px] flex items-center gap-[27px] pr-[10px]">
-          <Bone className="size-[25px] rounded-[6px]" />
-          <Bone className="h-[25px] w-[21px] rounded-[6px]" />
-        </div>
+        <Bone className="ml-auto h-[38px] w-[227px] min-w-0 rounded-[100px]" />
+        <Bone className="mr-[8px] ml-[15px] size-[38px] shrink-0 rounded-full" />
       </div>
     </header>
   );

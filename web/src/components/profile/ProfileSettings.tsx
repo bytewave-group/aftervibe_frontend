@@ -9,41 +9,23 @@ interface MenuIcon {
   src: string;
   width: number;
   height: number;
-  background: string;
 }
 
+/** Figma 279:546–549 更多功能 icons (25px); received / edit keep the app's own glyphs (no Figma counterpart). */
 const icons: Record<string, MenuIcon> = {
-  history: {
-    src: "/images/icon-history.svg",
-    width: 20,
-    height: 23,
-    background: "bg-[#d01f25]",
-  },
-  received: {
-    src: "/images/icon-gift-received.svg",
-    width: 22,
-    height: 22,
-    background: "bg-[#ba4df5]",
-  },
-  edit: {
-    src: "/images/icon-edit.svg",
-    width: 20,
-    height: 20,
-    background: "bg-[#fd54b1]",
-  },
-  language: {
-    src: "/images/icon-language.svg",
-    width: 25,
-    height: 25,
-    background: "bg-[#fda565]",
-  },
+  language: { src: "/images/voxx/icon-language.png", width: 25, height: 25 },
+  history: { src: "/images/voxx/icon-history.png", width: 25, height: 25 },
+  received: { src: "/images/icon-gift-received.svg", width: 25, height: 25 },
+  edit: { src: "/images/icon-edit.svg", width: 23, height: 23 },
 };
 
-function RowIcon({ icon }: { icon: MenuIcon }) {
+const ITEM_CLASS =
+  "anim-press flex w-full flex-col items-center bg-transparent p-0 no-underline";
+const LABEL_CLASS = "mt-[21px] text-[14px] leading-none font-normal whitespace-nowrap text-[#a6a0a3]";
+
+function ItemIcon({ icon }: { icon: MenuIcon }) {
   return (
-    <span
-      className={`relative flex size-[45px] shrink-0 items-center justify-center rounded-full ${icon.background}`}
-    >
+    <span className="flex h-[25px] items-center justify-center">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={icon.src} alt="" width={icon.width} height={icon.height} />
     </span>
@@ -56,62 +38,39 @@ export function ProfileSettings() {
 
   return (
     <section className="anim-fade-up mt-[30px] [--stagger:2]">
-      <h2 className="px-[44px] text-[20px] leading-none font-bold text-white">
+      <h2 className="text-center text-[20px] leading-[23px] font-bold text-white">
         {t("profile.other")}
       </h2>
-
-      <ul className="anim-stagger mt-[25px] flex flex-col gap-[20px] px-[41px]">
-        <li>
-          <GuardedLink
-            href="/profile/history"
-            className="flex items-center no-underline"
-          >
-            <RowIcon icon={icons.history} />
-            <span className="ml-[20px] text-[16px] leading-none font-bold text-white">
-              {t("profile.history")}
-            </span>
-          </GuardedLink>
-        </li>
-
-        <li>
-          <GuardedLink
-            href="/profile/received-gifts"
-            className="flex items-center no-underline"
-          >
-            <RowIcon icon={icons.received} />
-            <span className="ml-[20px] text-[16px] leading-none font-bold text-white">
-              {t("profile.receivedGifts")}
-            </span>
-          </GuardedLink>
-        </li>
-
-        <li>
-          <GuardedLink
-            href="/profile/edit"
-            className="flex items-center no-underline"
-          >
-            <RowIcon icon={icons.edit} />
-            <span className="ml-[20px] text-[16px] leading-none font-bold text-white">
-              {t("profile.editProfile")}
-            </span>
-          </GuardedLink>
-        </li>
-
+      <ul className="anim-stagger mt-[20px] grid grid-cols-4 px-[16px]">
         <li>
           <button
             type="button"
-            className="anim-press flex w-full items-center bg-transparent p-0 text-left"
+            className={ITEM_CLASS}
             disabled={isPending}
+            aria-label={`${t("profile.changeLanguage")}: ${t(`languages.${locale}`)}`}
             onClick={() => setOpen(true)}
           >
-            <RowIcon icon={icons.language} />
-            <span className="ml-[20px] flex-1 text-[16px] leading-none font-bold text-white">
-              {t("profile.language")}
-            </span>
-            <span className="text-[16px] leading-none font-bold text-white">
-              {t(`languages.${locale}`)}
-            </span>
+            <ItemIcon icon={icons.language} />
+            <span className={LABEL_CLASS}>{t("profile.changeLanguage")}</span>
           </button>
+        </li>
+        <li>
+          <GuardedLink href="/profile/history" className={ITEM_CLASS}>
+            <ItemIcon icon={icons.history} />
+            <span className={LABEL_CLASS}>{t("profile.history")}</span>
+          </GuardedLink>
+        </li>
+        <li>
+          <GuardedLink href="/profile/received-gifts" className={ITEM_CLASS}>
+            <ItemIcon icon={icons.received} />
+            <span className={LABEL_CLASS}>{t("profile.receivedGifts")}</span>
+          </GuardedLink>
+        </li>
+        <li>
+          <GuardedLink href="/profile/edit" className={ITEM_CLASS}>
+            <ItemIcon icon={icons.edit} />
+            <span className={LABEL_CLASS}>{t("profile.editProfile")}</span>
+          </GuardedLink>
         </li>
       </ul>
       <LanguageDialog open={open} onClose={() => setOpen(false)} />

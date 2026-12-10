@@ -56,8 +56,8 @@ export function HistoryPageClient({
   };
 
   return (
-    <div className="px-6 pb-8">
-      <div className="mt-4 flex gap-3">
+    <div className="px-[24px] pb-8">
+      <div className="mt-[20px] flex gap-[10px]">
         {(["gift", "recharge"] as const).map((value) => {
           const active = tab === value;
           return (
@@ -65,10 +65,10 @@ export function HistoryPageClient({
               key={value}
               type="button"
               onClick={() => setTab(value)}
-              className={`anim-press h-[40px] flex-1 rounded-[8px] text-[14px] leading-none font-bold transition-colors duration-[var(--motion-base)] ease-[var(--ease-motion)] motion-reduce:transition-none ${
+              className={`anim-press h-[50px] flex-1 rounded-[5px] text-[15px] leading-none font-bold transition-colors duration-[var(--motion-base)] ease-[var(--ease-motion)] motion-reduce:transition-none ${
                 active
-                  ? "bg-[#c62828] text-white"
-                  : "border border-white/20 bg-[#140808] text-white"
+                  ? "bg-[#da2220] text-white"
+                  : "bg-[#292529] text-white"
               }`}
             >
               {value === "gift" ? t("history.tabGift") : t("history.tabRecharge")}
@@ -82,39 +82,47 @@ export function HistoryPageClient({
           <p className="py-10 text-center text-[13px] text-white/50">{t("history.emptyGift")}</p>
         ) : (
           <>
-            <ul className="anim-stagger mt-5 flex flex-col gap-3">
+            <ul className="anim-stagger mt-[20px] flex flex-col gap-[10px]">
               {gifts.map((item) => (
                 <li
                   key={item.id}
-                  className="flex items-center rounded-[12px] border border-white/20 bg-[#141010] py-3 pr-3 pl-4"
+                  className="flex min-h-[75px] items-center rounded-[10px] py-[10px] pr-[37px] pl-[16px]"
+                  style={{ background: "#181316" }}
                 >
-                  <p className="min-w-0 flex-1 text-[13px] leading-relaxed text-white">
-                    {t("history.giftPrefix")}
-                    <strong className="font-bold whitespace-nowrap">{giftDateLabel(item.sentAt, locale)}</strong>
-                    {t("history.giftMid")}
-                    <span className="whitespace-nowrap">【<strong className="font-bold">{item.recipientName}</strong>】</span><span className="whitespace-nowrap">【<strong className="font-bold">{item.giftName}</strong>】{t("history.giftQty", { n: item.quantity })}</span>
-                    {item.totalAmount != null && item.totalAmount > 0 ? (
-                      <span className="mt-1 flex items-center gap-1 text-[12px] leading-none text-white/70">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src="/images/diamond.png" alt="" width={12} height={12} className="size-3 object-contain" />
-                        <span className="tabular-nums">{formatInteger(item.totalAmount)}</span>
-                      </span>
-                    ) : null}
+                  {/* Figma 279:662: recipient, gift art + name/date, quantity. */}
+                  <p className="w-[146px] min-w-0 shrink-0 truncate text-[15px] leading-[17px] font-bold text-white">
+                    {item.recipientName}
                   </p>
-                  <div className="relative ml-3 size-[56px] shrink-0 overflow-hidden">
+                  <div className="relative size-[51px] shrink-0 overflow-hidden">
                     <SafeImage
                       src={item.image}
                       alt=""
                       fill
-                      sizes="56px"
+                      sizes="51px"
                       className="object-contain"
                       fallback={GIFT_PLACEHOLDER_IMAGE}
                     />
                   </div>
+                  <div className="ml-[14px] min-w-0 flex-1">
+                    <p className="truncate text-[12px] leading-[14px] font-bold text-white">{item.giftName}</p>
+                    <p className="mt-[5px] truncate text-[12px] leading-[14px] text-[#a6a0a3]">
+                      {giftDateLabel(item.sentAt, locale)}
+                    </p>
+                    {item.totalAmount != null && item.totalAmount > 0 ? (
+                      <p className="mt-[3px] flex items-center gap-1 text-[11px] leading-none text-[#a6a0a3]">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/images/diamond.png" alt="" width={11} height={11} className="size-[11px] object-contain" />
+                        <span className="tabular-nums">{formatInteger(item.totalAmount)}</span>
+                      </p>
+                    ) : null}
+                  </div>
+                  <p className="ml-2 shrink-0 text-[15px] leading-[17px] font-bold text-white tabular-nums">
+                    {t("history.giftQty", { n: item.quantity })}
+                  </p>
                 </li>
               ))}
             </ul>
-            <p className="mt-8 text-center text-[12px] leading-none text-white/45">
+            <p className="mt-[30px] text-center text-[12px] leading-none text-white">
               {t("history.retention")}
             </p>
           </>
@@ -122,39 +130,48 @@ export function HistoryPageClient({
       ) : recharges.length === 0 ? (
         <p className="py-10 text-center text-[13px] text-white/50">{t("history.emptyRecharge")}</p>
       ) : (
-        <ul className="anim-stagger mt-5 flex flex-col gap-3">
+        <ul className="anim-stagger mt-[20px] flex flex-col gap-[10px]">
           {recharges.map((item) => (
             <li key={item.orderNo}>
               <Link
                 href={`/profile/history/recharge?id=${encodeURIComponent(item.orderNo)}`}
                 prefetch={false}
-                className="flex items-center rounded-[12px] border border-white/20 bg-[#141010] px-4 py-3"
+                className="flex min-h-[77px] items-center rounded-[10px] py-[12px] pr-[12px] pl-[20px]"
+                style={{ background: "#181316" }}
               >
                 {item.method ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={item.method === "bank" ? "/images/icon-bank.svg" : "/images/icon-ewallet.svg"}
                     alt=""
-                    width={32}
-                    height={32}
-                    className="shrink-0"
+                    width={24}
+                    height={24}
+                    className="w-[24px] shrink-0"
                   />
                 ) : null}
-                <div className={item.method ? "ml-3 min-w-0 flex-1" : "min-w-0 flex-1"}>
-                  <p className="truncate text-[14px] leading-none font-bold text-white">
+                <div className={item.method ? "ml-[20px] min-w-0 flex-1" : "min-w-0 flex-1"}>
+                  {/* Figma 279:691: method on top, provider below in grey. */}
+                  <p className="truncate text-[15px] leading-[17px] font-bold text-white">
                     {item.method === "bank"
-                      ? t("history.methodBank", { name: item.provider ?? t("history.dash") })
+                      ? t("history.categoryBank")
                       : item.method === "ewallet"
-                        ? t("history.methodEwallet", { name: item.provider ?? t("history.dash") })
+                        ? t("history.categoryEwallet")
                         : item.provider || t("history.dash")}
                   </p>
-                  <p className="mt-2 text-[12px] leading-none text-white/50">
+                  {item.method ? (
+                    <p className="mt-[5px] truncate text-[15px] leading-[17px] text-[#a6a0a3]">
+                      {item.provider || t("history.dash")}
+                    </p>
+                  ) : null}
+                </div>
+                <div className="ml-3 shrink-0 text-right">
+                  <p className="text-[15px] leading-[17px] font-bold text-white tabular-nums">
+                    {formatAmount(item.currency, item.amount)}
+                  </p>
+                  <p className="mt-[5px] text-[15px] leading-[17px] text-[#a6a0a3]">
                     {rechargeDateLabel(item.createdAt)}
                   </p>
                 </div>
-                <p className="ml-3 shrink-0 text-[15px] leading-none font-bold text-white tabular-nums">
-                  {formatAmount(item.currency, item.amount)}
-                </p>
               </Link>
             </li>
           ))}

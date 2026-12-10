@@ -34,8 +34,9 @@ export function HistoryRechargeDetail({ record }: { record: RechargeRecord }) {
   ];
 
   return (
-    <div className="px-6 pt-4 pb-8">
-      <dl>
+    <div className="pt-4 pb-8">
+      {/* Figma 279:848: rows on a #181316 sheet. */}
+      <dl className="rounded-[10px] px-[43px] py-[33px]" style={{ background: "#181316" }}>
         {rows.map((row, index) => (
           <div
             key={row.label}

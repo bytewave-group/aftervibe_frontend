@@ -17,7 +17,7 @@ import { useTranslations } from "@/i18n/locale-provider";
 import type { GiftRecipientType, GiftStaff } from "@/lib/mock/gifts";
 import { STAFF_PLACEHOLDER_AVATAR } from "@/lib/mock/gifts";
 import { useMemo, useState } from "react";
-import { FIGMA_SHEET_BG } from "@/lib/figma-backgrounds";
+import { FIGMA_SOLID_PAGE_BG } from "@/lib/figma-backgrounds";
 
 function matchesQuery(staff: GiftStaff, query: string): boolean {
   const q = query.trim().toLowerCase();
@@ -122,7 +122,7 @@ export function StaffSelectClient({
     <div
       className="flex min-h-0 flex-1 flex-col"
       style={{
-        background: FIGMA_SHEET_BG,
+        background: FIGMA_SOLID_PAGE_BG,
       }}
     >
       <GiftFlowHeader

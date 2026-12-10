@@ -22,7 +22,7 @@ import {
   type GiftStaff,
 } from "@/lib/mock/gifts";
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
-import { FIGMA_SHEET_BG } from "@/lib/figma-backgrounds";
+import { FIGMA_SOLID_PAGE_BG } from "@/lib/figma-backgrounds";
 
 function needsConfirm(
   gift: GiftItem,
@@ -352,7 +352,7 @@ export function GiftSelectClient({
     <div
       className="flex min-h-0 flex-1 flex-col"
       style={{
-        background: FIGMA_SHEET_BG,
+        background: FIGMA_SOLID_PAGE_BG,
       }}
     >
       <GiftFlowHeader
@@ -408,12 +408,12 @@ export function GiftSelectClient({
                     disabled={pending && !isCombo}
                     onClick={() => onSelectGift(gift)}
                     aria-label={isCombo ? `${gift.name} ${t("gifts.comboLabel")} ×${combo.count}` : undefined}
-                    className={`anim-press flex flex-col items-center rounded-[12px] px-1.5 pt-1.5 pb-2 ${
+                    className={`anim-press flex flex-col items-center rounded-[10px] px-1.5 pt-1.5 pb-2 ${
                       isCombo
                         ? "ring-2 ring-[#ffc24a] bg-[#ffc24a]/10"
                         : isArmed
-                          ? "ring-2 ring-[#D01F25] bg-[#d01f25]/10"
-                          : "bg-white/5"
+                          ? "ring-2 ring-[#da2220] bg-[#181316]"
+                          : "bg-[#181316]"
                     }`}
                   >
                     <span className="relative mb-1.5 block aspect-square w-full overflow-hidden rounded-[10px]">
@@ -424,7 +424,7 @@ export function GiftSelectClient({
                         className="size-full object-contain"
                       />
                       {isArmed ? (
-                        <span className="absolute inset-0 flex items-center justify-center bg-[#d01f25]/60 px-1 text-center text-[9px] leading-tight font-bold text-white">
+                        <span className="absolute inset-0 flex items-center justify-center bg-[#da2220]/60 px-1 text-center text-[9px] leading-tight font-bold text-white">
                           {t("gifts.doubleTapConfirm")}
                         </span>
                       ) : null}
@@ -463,7 +463,7 @@ export function GiftSelectClient({
                         </span>
                       ) : null}
                     </span>
-                    <span className="w-full truncate text-center text-[11px] leading-tight font-semibold text-white">
+                    <span className="w-full truncate text-center text-[12px] leading-tight font-bold text-white">
                       {gift.name}
                     </span>
                     <span className="mt-0.5 flex items-center justify-center gap-0.5">
@@ -471,11 +471,11 @@ export function GiftSelectClient({
                       <img
                         src="/images/diamond.png"
                         alt=""
-                        width={10}
-                        height={10}
-                        className="size-2.5 object-contain"
+                        width={12}
+                        height={12}
+                        className="size-3 object-contain"
                       />
-                      <span className="text-[10px] leading-none text-white/80 tabular-nums">
+                      <span className="text-[12px] leading-none text-white tabular-nums">
                         {gift.price}
                       </span>
                     </span>

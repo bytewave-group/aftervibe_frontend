@@ -12,6 +12,7 @@ interface EventListProps {
   cardAria: (event: EventItem, schedule: string) => string;
 }
 
+/** Figma 279:181 近日活动: 20px title, then a horizontal row of event cards (gap 15px). */
 export function EventList({
   events,
   title,
@@ -21,22 +22,24 @@ export function EventList({
   cardAria,
 }: EventListProps) {
   return (
-    <section className="mt-[20px] px-2" aria-labelledby="home-events-title">
-      <h2 id="home-events-title" className="text-[16px] leading-none font-bold text-white">
+    <section className="mt-[28px]" aria-labelledby="home-events-title">
+      <h2
+        id="home-events-title"
+        className="px-[35px] text-[20px] leading-[23px] font-bold text-white"
+      >
         {title}
       </h2>
 
       {events.length === 0 ? (
-        <p className="mt-[12px] text-[13px] leading-none text-white/50">{empty}</p>
+        <p className="mt-[15px] px-[35px] text-[13px] leading-none text-white/50">{empty}</p>
       ) : (
-        <ul className="anim-stagger mt-[12px] flex flex-col gap-[10px]">
+        <ul className="anim-stagger mt-[15px] flex gap-[15px] overflow-x-auto px-[16px] pb-[2px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {events.map((event) => {
             const schedule = formatEventSchedule(event, locale);
             return (
-              <li key={event.id}>
+              <li key={event.id} className="shrink-0">
                 <EventCard
                   event={event}
-                  locale={locale}
                   hotLabel={hotLabel}
                   ariaLabel={cardAria(event, schedule)}
                 />

@@ -15,10 +15,31 @@ export function ProfileHeader({ showBack = true }: { showBack?: boolean }) {
             <img src="/images/icon-back.svg" alt="" width={13.9167} height={23.8333} />
           </BackLink>
         ) : null}
-        <h1 className="pointer-events-none absolute inset-x-0 text-center text-[20px] leading-none font-bold text-white">
-          {t("profile.title")}
-        </h1>
+        {showBack ? (
+          <h1 className="pointer-events-none absolute inset-x-0 text-center text-[20px] leading-none font-bold text-white">
+            {t("profile.title")}
+          </h1>
+        ) : (
+          // Figma 279:532: left-aligned 个人主页 title on the me tab.
+          <h1 className="pl-[6px] text-[20px] leading-[23px] font-bold text-white">{t("profile.title")}</h1>
+        )}
       </div>
     </header>
+  );
+}
+
+/** Figma 279:489 background: club photo at 75% over black, top 80% of the screen. */
+export function ProfileBackdrop() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 top-0 opacity-75"
+      style={{
+        aspectRatio: "1080 / 1920",
+        backgroundImage: "url(/images/voxx/profile-bg.webp)",
+        backgroundSize: "cover",
+        backgroundPosition: "top center",
+      }}
+    />
   );
 }

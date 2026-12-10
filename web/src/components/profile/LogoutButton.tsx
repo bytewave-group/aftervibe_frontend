@@ -72,9 +72,12 @@ export function LogoutButton() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="anim-press anim-btn-shimmer anim-fade-up mx-6 mt-[75px] flex h-[45px] w-[calc(100%-48px)] items-center justify-center rounded-[10px] bg-[red] text-[20px] leading-none font-bold text-white [--stagger:3]"
+        className="anim-press anim-fade-up mx-[16px] mt-[41px] flex h-[50px] w-[calc(100%-32px)] items-center justify-between rounded-[10px] pr-[25px] pl-[25px] text-[14px] leading-none font-bold text-white [--stagger:3]"
+        style={{ background: "#181316" }}
       >
-        {t("profile.logout")}
+        <span>{t("profile.logout")}</span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/voxx/icon-logout.svg" alt="" width={15.8145} height={16} />
       </button>
       {canPortal ? createPortal(dialog, document.body) : null}
     </>

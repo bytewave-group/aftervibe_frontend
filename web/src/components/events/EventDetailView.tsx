@@ -15,8 +15,9 @@ export function EventDetailView({ event }: { event: EventDetail }) {
     : event.description;
 
   return (
-    <article className="anim-fade-up px-6 pb-8">
-      <div className="relative mt-4 h-[200px] overflow-hidden rounded-[12px] bg-[#242424]">
+    <article className="anim-fade-up px-[24px] pb-8">
+      {/* Figma 279:810 活动 block: 392-wide poster, 12px copy, grey date. */}
+      <div className="relative mt-[15px] aspect-[392/210] overflow-hidden rounded-[10px] bg-[#181316]">
         <SafeImage
           src={event.image}
           alt=""
@@ -27,30 +28,30 @@ export function EventDetailView({ event }: { event: EventDetail }) {
           priority
         />
         {event.isHot ? (
-          <span className="anim-scale-in anim-glow absolute top-3 right-3 rounded-[4px] bg-[#d01f25] px-[8px] py-[4px] text-[11px] leading-none font-bold text-white">
+          <span className="anim-scale-in anim-glow absolute top-3 right-3 rounded-[4px] bg-[#da2220] px-[8px] py-[4px] text-[11px] leading-none font-bold text-white">
             {t("home.events.hot")}
           </span>
         ) : null}
       </div>
 
-      <h2 className="mt-5 text-[22px] leading-tight font-bold text-white">{event.title}</h2>
+      <h2 className="mt-[15px] text-[16px] leading-tight font-bold text-white">{event.title}</h2>
 
       {schedule ? (
-        <p className="mt-3 text-[13px] leading-none text-white/70">
-          <span className="font-bold text-white/90">{t("eventDetail.time")} · </span>
+        <p className="mt-[8px] text-[12px] leading-none text-[#a6a0a3]">
+          <span className="font-bold text-white">{t("eventDetail.time")} · </span>
           {schedule}
         </p>
       ) : null}
 
       {event.location ? (
-        <p className="mt-2.5 text-[13px] leading-none text-white/70">
-          <span className="font-bold text-white/90">{t("eventDetail.location")} · </span>
+        <p className="mt-[6px] text-[12px] leading-none text-[#a6a0a3]">
+          <span className="font-bold text-white">{t("eventDetail.location")} · </span>
           {event.location}
         </p>
       ) : null}
 
       {description ? (
-        <p className="mt-5 text-[14px] leading-relaxed whitespace-pre-line text-white/80">
+        <p className="mt-[12px] text-[12px] leading-[15px] whitespace-pre-line text-white">
           {description}
         </p>
       ) : null}

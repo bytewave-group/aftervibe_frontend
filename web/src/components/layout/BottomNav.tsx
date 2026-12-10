@@ -16,12 +16,13 @@ interface NavItem {
   icon?: { src: string; width: number; height: number };
 }
 
+/** Figma 279:127: 首页 / 礼物 / 我的, three equal columns. */
 const items: NavItem[] = [
   {
     href: "/",
     tab: "home",
     labelKey: "nav.home",
-    icon: { src: "/images/icon-home.svg", width: 20, height: 21 },
+    icon: { src: "/images/voxx/nav-home.svg", width: 20, height: 21 },
   },
   {
     href: "/gifts",
@@ -31,49 +32,41 @@ const items: NavItem[] = [
     href: "/?tab=me",
     tab: "me",
     labelKey: "nav.profile",
-    icon: { src: "/images/icon-profile.svg", width: 22, height: 22 },
+    icon: { src: "/images/voxx/nav-profile.svg", width: 22, height: 22 },
   },
 ];
 
-const BAR_FILL = "#170304";
-const BAR_EDGE = "rgba(255,255,255,0.22)";
-/** Bar height above the safe area; the raised heart adds 34px on top (BOTTOM_NAV_HEIGHT). */
-const BAR_HEIGHT = 60;
-/** Width of the dip under the heart (same curve as the old nav-bar.svg, never stretched). */
-const NOTCH_WIDTH = 134.39;
-const NOTCH_FILL = `M0 0H1C44.812 0 32.907 36 67.195 36C101.483 36 89.578 0 133.39 0H${NOTCH_WIDTH}V${BAR_HEIGHT}H0Z`;
-const NOTCH_EDGE = "M0 0.5H1C44.812 0.5 32.907 36.5 67.195 36.5C101.483 36.5 89.578 0.5 133.39 0.5H134.39";
+const ACTIVE = "#da2220";
+/** Figma bar is 440×102 with the centre dip. */
+const BAR_HEIGHT = 102;
+/** The 67px gift circle starts 35px above the bar top. */
+const GIFT_RAISE = 35;
+const GIFT_SIZE = 67;
+const NAV_HEIGHT = BAR_HEIGHT + GIFT_RAISE;
 
 /**
- * Full-width bar docked to the bottom edge of the app column: flat top edge with the dip for the raised
- * heart, square corners, and the fill continuing down through env(safe-area-inset-bottom).
+ * Full-width Figma bar (nav-bar.svg: black, flat top with the curved centre dip), docked to the bottom
+ * edge; the fill continues down through env(safe-area-inset-bottom).
  */
 export function BottomNavBarShape() {
-  const side = `calc(50% - ${NOTCH_WIDTH / 2 - 1}px)`;
   return (
     <div className="pointer-events-auto absolute inset-x-0 bottom-0" aria-hidden="true">
-      <div className="relative" style={{ height: BAR_HEIGHT }}>
-        <div
-          className="absolute top-0 bottom-0 left-0"
-          style={{ width: side, background: BAR_FILL, borderTop: `1px solid ${BAR_EDGE}` }}
-        />
-        <svg
-          className="absolute top-0 left-1/2 -translate-x-1/2"
-          width={NOTCH_WIDTH}
-          height={BAR_HEIGHT}
-          viewBox={`0 0 ${NOTCH_WIDTH} ${BAR_HEIGHT}`}
-          fill="none"
-        >
-          <path d={NOTCH_FILL} fill={BAR_FILL} />
-          <path d={NOTCH_EDGE} stroke={BAR_EDGE} strokeWidth={1} />
-        </svg>
-        <div
-          className="absolute top-0 right-0 bottom-0"
-          style={{ width: side, background: BAR_FILL, borderTop: `1px solid ${BAR_EDGE}` }}
-        />
-      </div>
-      <div style={{ height: "env(safe-area-inset-bottom)", background: BAR_FILL }} />
+      <div
+        className="w-full bg-[length:100%_100%] bg-no-repeat"
+        style={{ height: BAR_HEIGHT, backgroundImage: "url(/images/voxx/nav-bar.svg)" }}
+      />
+      <div style={{ height: "env(safe-area-inset-bottom)", background: "#000" }} />
     </div>
+  );
+}
+
+function NavIcon({ src, width, height, color }: { src: string; width: number; height: number; color: string }) {
+  const mask = `url(${src}) center / contain no-repeat`;
+  return (
+    <span
+      className="block"
+      style={{ width, height, backgroundColor: color, WebkitMask: mask, mask }}
+    />
   );
 }
 
@@ -90,25 +83,8 @@ export function BottomNav() {
       aria-label={t("nav.aria")}
     >
       <BottomNavBarShape />
-      <div className="relative h-[94px]">
-
-        <GuardedLink
-          href="/gifts"
-          className={`anim-heart-pulse anim-press pointer-events-auto absolute top-0 left-1/2 z-10 -translate-x-1/2 transition-opacity duration-[var(--motion-base)] ease-[var(--ease-motion)] ${pathname === "/gifts" ? "opacity-100" : "opacity-70"}`}
-          aria-label={t("nav.gifts")}
-          aria-current={pathname === "/gifts" ? "page" : undefined}
-        >
-          <Image
-            src="/images/nav-heart.png"
-            alt=""
-            width={65}
-            height={65}
-            className="size-[65px] object-contain"
-            priority
-          />
-        </GuardedLink>
-
-        <ul className="pointer-events-auto absolute bottom-0 left-0 grid h-[60px] w-full grid-cols-3">
+      <div className="relative" style={{ height: NAV_HEIGHT }}>
+        <ul className="pointer-events-auto absolute inset-0 grid grid-cols-3">
           {items.map((item) => {
             const active =
               item.tab === "home"
@@ -120,11 +96,14 @@ export function BottomNav() {
             const switchInPlace =
               onHome && item.tab && (item.tab === "home" || isAuthed);
 
+            const isGift = !item.icon;
+            const color = active ? ACTIVE : "#ffffff";
+
             return (
               <li key={item.href} className="relative flex justify-center">
                 <GuardedLink
                   href={item.href}
-                  className={`anim-press flex h-full w-full flex-col items-center no-underline transition-opacity duration-[var(--motion-base)] ease-[var(--ease-motion)] ${active ? "opacity-100" : "opacity-70"}`}
+                  className="anim-press flex h-full w-full flex-col items-center no-underline"
                   aria-current={active ? "page" : undefined}
                   onClick={(event) => {
                     if (!switchInPlace || !item.tab || isModifiedClick(event)) {
@@ -134,20 +113,44 @@ export function BottomNav() {
                     setTab(item.tab);
                   }}
                 >
-                  {item.icon ? (
-                    <span className="mt-[15px] flex h-[21px] items-center justify-center">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={item.icon.src}
-                        alt=""
-                        width={item.icon.width}
-                        height={item.icon.height}
+                  {/* Active indicator: 30×5 red, bottom-rounded, on the top edge of the bar */}
+                  {active ? (
+                    <span
+                      className="absolute left-1/2 h-[5px] w-[30px] -translate-x-1/2 rounded-b-full"
+                      style={{ top: GIFT_RAISE, background: ACTIVE }}
+                      aria-hidden="true"
+                    />
+                  ) : null}
+
+                  {isGift ? (
+                    // Figma 279:169 (Group 152): 67×67 export of the circle (1px #da2220 ring + centred red
+                    // radial glow) with the 47×47 butterfly 10px inset, rendered at its exact size.
+                    <Image
+                      src="/images/voxx/nav-gift-button.png"
+                      alt=""
+                      width={GIFT_SIZE * 3}
+                      height={GIFT_SIZE * 3}
+                      className="anim-heart-pulse absolute top-0 left-1/2 size-[67px] -translate-x-1/2"
+                      priority
+                    />
+                  ) : (
+                    <span
+                      className="absolute left-1/2 flex h-[21px] -translate-x-1/2 items-center justify-center"
+                      style={{ top: GIFT_RAISE + 15 }}
+                    >
+                      <NavIcon
+                        src={item.icon!.src}
+                        width={item.icon!.width}
+                        height={item.icon!.height}
+                        color={color}
                       />
                     </span>
-                  ) : (
-                    <span className="mt-[15px] h-[21px]" />
                   )}
-                  <span className="mt-[9px] text-[9px] leading-none font-bold text-white">
+
+                  <span
+                    className="absolute left-1/2 -translate-x-1/2 text-[9px] leading-none font-normal whitespace-nowrap"
+                    style={{ top: GIFT_RAISE + 45, color }}
+                  >
                     {t(item.labelKey)}
                   </span>
                 </GuardedLink>

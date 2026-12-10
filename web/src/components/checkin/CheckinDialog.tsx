@@ -22,7 +22,7 @@ type Feedback = "loading" | "claiming" | "success" | "already_claimed" | "error"
 function labelBarClass(isLast: boolean, state: DayState): string {
   if (isLast) return "bg-[#FDA565] text-white";
   if (state === "locked") return "bg-[#6B6B6B] text-white";
-  return "bg-[#D01F25] text-white";
+  return "bg-[#da2220] text-white";
 }
 
 function dayAria(

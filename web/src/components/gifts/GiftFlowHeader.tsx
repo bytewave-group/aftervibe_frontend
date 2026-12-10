@@ -18,7 +18,10 @@ export function GiftFlowHeader({
   const t = useTranslations();
 
   return (
-    <header className="relative z-20 px-6 pt-[16px] pb-[8px] [padding-top:max(16px,env(safe-area-inset-top))]">
+    <header
+      className="relative z-20 px-6 pt-[16px] pb-[12px] [padding-top:max(16px,env(safe-area-inset-top))]"
+      style={{ background: "#00000033" }}
+    >
       <div className="relative flex h-[32px] items-center">
         <BackLink href={backHref} ariaLabel={t("common.back")}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

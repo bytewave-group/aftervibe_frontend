@@ -19,7 +19,7 @@ interface MarqueeProps {
 
 function MarqueeSequence({ prefix, items }: MarqueeProps) {
   return (
-    <span className="flex shrink-0 items-center px-8 text-[16px] leading-none font-bold whitespace-nowrap text-white">
+    <span className="flex shrink-0 items-center pr-[24px] text-[12px] leading-none font-bold whitespace-nowrap text-white">
       <span>{prefix}</span>
       {items.map((item, index) => (
         <span key={item.id} className="flex items-center">
@@ -32,6 +32,7 @@ function MarqueeSequence({ prefix, items }: MarqueeProps) {
   );
 }
 
+/** Figma 279:150: tonight-rankings ticker inside the #181316 header pill; tap opens the rankings. */
 export function Marquee({ prefix, items }: MarqueeProps) {
   const t = useTranslations();
   const { openRankings } = useRankings();
@@ -41,7 +42,8 @@ export function Marquee({ prefix, items }: MarqueeProps) {
   return (
     <button
       type="button"
-      className="mt-[15px] h-[40px] w-full cursor-pointer overflow-hidden border-y border-[#565656] bg-[#1e1e1e] p-0 text-left shadow-[0px_2px_3.5px_0px_rgba(0,0,0,0.1)]"
+      className="flex h-[38px] w-full cursor-pointer items-center rounded-[100px] px-[21px] text-left"
+      style={{ background: "#181316" }}
       aria-label={`${t("home.rankings.openAria")}. ${label}`}
       onClick={() => {
         if (requireAuth("/?rankings=1")) {
@@ -49,11 +51,13 @@ export function Marquee({ prefix, items }: MarqueeProps) {
         }
       }}
     >
-      <div className="flex h-full w-max items-center animate-home-marquee motion-reduce:animate-none">
-        <MarqueeSequence prefix={prefix} items={items} />
-        <MarqueeSequence prefix={prefix} items={items} />
-        <MarqueeSequence prefix={prefix} items={items} />
-      </div>
+      <span className="block h-[14px] w-full overflow-hidden">
+        <span className="flex h-full w-max items-center animate-home-marquee motion-reduce:animate-none">
+          <MarqueeSequence prefix={prefix} items={items} />
+          <MarqueeSequence prefix={prefix} items={items} />
+          <MarqueeSequence prefix={prefix} items={items} />
+        </span>
+      </span>
     </button>
   );
 }
