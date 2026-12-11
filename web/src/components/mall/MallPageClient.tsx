@@ -37,8 +37,57 @@ function formatPoints(value: number): string {
   return formatInteger(value);
 }
 
+/**
+ * English overlay for the mall banner (non-zh locales). The banner art has 积分商店 / 利用积分换取好礼 baked in
+ * on its right side; a dark-red panel that fades out to the left covers that text block, and the localised
+ * title/subtitle sit on top. Positions are % of the 1176×504 art (title y 150–289, subtitle y 290–359).
+ */
+function MallBannerEn({ title, subtitle }: { title: string; subtitle: string }) {
+  return (
+    <div
+      className="pointer-events-none absolute right-0 bottom-0 flex flex-col items-center justify-center px-[6px]"
+      style={{
+        left: "34%",
+        top: "23.5%",
+        // Solid dark red (#1c0205, the banner's own backdrop tone) everywhere the baked Chinese text sits; fades
+        // out only over the leftmost 9% (toward the gift) and the topmost 7% (under the VOXX CLUB logo).
+        backgroundColor: "#1c0205",
+        WebkitMaskImage:
+          "linear-gradient(90deg, transparent 0%, #000 9%), linear-gradient(180deg, transparent 0%, #000 7%)",
+        maskImage:
+          "linear-gradient(90deg, transparent 0%, #000 9%), linear-gradient(180deg, transparent 0%, #000 7%)",
+        WebkitMaskComposite: "source-in",
+        maskComposite: "intersect",
+      }}
+    >
+      <span
+        className="text-center leading-none font-black whitespace-nowrap uppercase"
+        style={{
+          fontSize: "clamp(20px, 6.6vw, 29px)",
+          padding: "0 14px 0 10px",
+          fontFamily: 'Arial Black, "Arial Bold", Arial, sans-serif',
+          fontStyle: "italic",
+          backgroundImage: "linear-gradient(180deg, #fff4c2 0%, #f5c24a 48%, #b8741a 100%)",
+          WebkitBackgroundClip: "text",
+          backgroundClip: "text",
+          color: "transparent",
+          WebkitTextStroke: "1.2px #6b0a0c",
+          filter: "drop-shadow(0 2px 0 #5a0507) drop-shadow(0 0 8px rgba(218,34,32,0.75))",
+        }}
+      >
+        {title}
+      </span>
+      <span className="mt-[8px] flex items-center gap-[8px] text-center text-[12px] leading-none font-semibold whitespace-nowrap text-[#f6e3c4]">
+        <span className="h-px w-[22px] bg-[linear-gradient(90deg,transparent,#f5c24a)]" />
+        {subtitle}
+        <span className="h-px w-[22px] bg-[linear-gradient(90deg,#f5c24a,transparent)]" />
+      </span>
+    </div>
+  );
+}
+
 export function MallPageClient({ initialData }: { initialData: MallData }) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const { isAuthed, customer } = useAuth();
   const requireAuth = useRequireAuth();
   const [data, setData] = useState(initialData);
@@ -149,6 +198,7 @@ export function MallPageClient({ initialData }: { initialData: MallData }) {
 
       <div className="relative mt-[10px] aspect-[392/168] w-full overflow-hidden rounded-[10px]">
         <Image src="/images/voxx/mall-banner.webp" alt="" fill sizes="392px" className="object-cover" priority />
+        {locale === "zh" ? null : <MallBannerEn title={t("mall.bannerTitle")} subtitle={t("mall.bannerSubtitle")} />}
       </div>
 
       <div className="mt-[10px] flex gap-4">
@@ -206,7 +256,7 @@ export function MallPageClient({ initialData }: { initialData: MallData }) {
                 <p className="mt-[6px] flex items-center justify-center gap-[15px] text-[16px] leading-[18px] text-white">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/images/mall-coin.webp" alt="" width={26} height={26} className="size-[26px] object-contain" />
-                  {t("mall.pointsUnit", { n: pkg.pointsRequired })}
+                  {t(Number(pkg.pointsRequired) === 1 ? "mall.pointsUnitOne" : "mall.pointsUnit", { n: pkg.pointsRequired })}
                 </p>
               </button>
             </li>

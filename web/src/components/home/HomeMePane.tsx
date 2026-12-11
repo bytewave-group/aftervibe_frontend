@@ -4,6 +4,7 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { PageMain } from "@/components/layout/AppShell";
 import { ProfileBodySkeleton } from "@/components/navigation/PageSkeletons";
 import { BalanceCard } from "@/components/profile/BalanceCard";
+import { ProfileStatTiles } from "@/components/profile/ProfileStatTiles";
 import { LogoutButton } from "@/components/profile/LogoutButton";
 import { PoweredByAfterVibe } from "@/components/common/PoweredByAfterVibe";
 import { ProfileBackdrop, ProfileHeader } from "@/components/profile/ProfileHeader";
@@ -33,6 +34,7 @@ export function HomeMePane() {
       <div className="anim-content-fade">
         <ProfileIdentity profile={profile} tier={tier} />
         <BalanceCard balance={profile.balance} tier={tier} />
+        <ProfileStatTiles points={profile.rewardPoints} />
         <ProfileSettings />
         <LogoutButton />
       </div>
