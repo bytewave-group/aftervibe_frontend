@@ -2,12 +2,17 @@ const { app, ipcMain } = require("electron");
 const { startMain } = require("./main");
 const { startGift } = require("./gift");
 const { setupBar } = require("./barSetup");
+const { createControlWindow } = require("./control-window");
 const config = require("./config");
 // require("./websocket-server");
 
 let appStarted = false;
 
 app.whenReady().then(async () => {
+
+    if (process.platform === "win32") {
+        createControlWindow();
+    }
 
     try {
 
