@@ -2,6 +2,11 @@ name: Windows installer
 
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to build, e.g. 1.4.96 (leave empty to use package.json)"
+        required: false
+        default: ""
 
 jobs:
   build:
@@ -41,6 +46,10 @@ jobs:
 
       - name: Install
         run: npm ci
+
+      - name: Set version
+        if: ${{ inputs.version != '' }}
+        run: npm version ${{ inputs.version }} --no-git-tag-version --allow-same-version
 
       - name: Build app
         run: npm run build

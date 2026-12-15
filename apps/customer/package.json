@@ -1,7 +1,7 @@
 {
   "name": "aftervibe",
   "private": true,
-  "version": "1.4.95",
+  "version": "1.0.0",
   "main": "electron/app.js",
   "description": "Online betting and gaming platform",
   "repository": "",
@@ -25,7 +25,8 @@
     "electron-side": "electron electron/side.js",
     "electron-gift": "electron electron/gift.js",
     "websocket": "node electron/websocket-server.js",
-    "dist": "npm run build && electron-builder"
+    "version:bump": "node bump-version.cjs",
+    "dist": "npm run version:bump && npm run build && electron-builder"
   },
   "browserslist": [
     "IOS >= 15",
