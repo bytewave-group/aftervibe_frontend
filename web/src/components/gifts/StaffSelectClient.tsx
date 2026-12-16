@@ -98,10 +98,15 @@ export function StaffSelectClient({
         : mergeRecentStaff(recents, localRecents),
     [isCustomerTab, customerRecents, localCustomerRecents, recents, localRecents],
   );
+  const hasQuery = query.trim().length > 0;
+  // Staff tab: no list until the customer searches by number or name.
+  const awaitingStaffSearch = !isCustomerTab && !hasQuery;
   const filtered = useMemo(
-    () => people.filter((person) => matchesQuery(person, query)),
-    [people, query],
+    () => (awaitingStaffSearch ? [] : people.filter((person) => matchesQuery(person, query))),
+    [awaitingStaffSearch, people, query],
   );
+  // History is only kept for the customer tab.
+  const showHistory = isCustomerTab && !hasQuery && history.length > 0;
 
   const openRecipient = (person: GiftStaff) => {
     if (isCustomerTab) {
@@ -157,7 +162,7 @@ export function StaffSelectClient({
       </GiftFlowHeader>
       <PageMain>
         <div className="px-6 pt-4 pb-4">
-          {!query.trim() && history.length > 0 ? (
+          {showHistory ? (
             <section className="mb-6">
               <h2 className="mb-3 text-[14px] font-bold text-white">
                 {t("gifts.history")}
@@ -179,7 +184,7 @@ export function StaffSelectClient({
             <h2 className="mb-3 text-[14px] font-bold text-white">
               {t(isCustomerTab ? "gifts.searchCustomers" : "gifts.searchStaff")}
             </h2>
-            {filtered.length === 0 ? (
+            {awaitingStaffSearch ? null : filtered.length === 0 ? (
               <p className="py-10 text-center text-[13px] text-white/50">
                 {t(isCustomerTab ? "gifts.emptyCustomers" : "gifts.emptyStaff")}
               </p>
