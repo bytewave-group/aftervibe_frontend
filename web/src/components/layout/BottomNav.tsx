@@ -37,11 +37,15 @@ const items: NavItem[] = [
 ];
 
 const ACTIVE = "#da2220";
-/** Figma bar is 440×102 with the centre dip. */
-const BAR_HEIGHT = 102;
+/** Bar drawn from the 440×102 Figma shape, shortened so the labels sit closer to the bottom. */
+const BAR_HEIGHT = 76;
+const BAR_ART_HEIGHT = 102;
 /** The 67px gift circle starts 35px above the bar top. */
 const GIFT_RAISE = 35;
 const GIFT_SIZE = 67;
+/** Gift art canvas is 361px with the 201px circle inset by 80px, so the logo can extend past the circle. */
+const GIFT_ART_SIZE = (GIFT_SIZE * 361) / 201;
+const GIFT_ART_PAD = (GIFT_SIZE * 80) / 201;
 const NAV_HEIGHT = BAR_HEIGHT + GIFT_RAISE;
 
 /**
@@ -51,10 +55,16 @@ const NAV_HEIGHT = BAR_HEIGHT + GIFT_RAISE;
 export function BottomNavBarShape() {
   return (
     <div className="pointer-events-auto absolute inset-x-0 bottom-0" aria-hidden="true">
-      <div
-        className="w-full bg-[length:100%_100%] bg-no-repeat"
-        style={{ height: BAR_HEIGHT, backgroundImage: "url(/images/voxx/nav-bar.svg)" }}
-      />
+      <div className="w-full overflow-hidden" style={{ height: BAR_HEIGHT }}>
+        <div
+          className="w-full bg-no-repeat bg-top"
+          style={{
+            height: BAR_ART_HEIGHT,
+            backgroundImage: "url(/images/voxx/nav-bar.svg)",
+            backgroundSize: `100% ${BAR_ART_HEIGHT}px`,
+          }}
+        />
+      </div>
       <div style={{ height: "env(safe-area-inset-bottom)", background: "#000" }} />
     </div>
   );
@@ -126,11 +136,16 @@ export function BottomNav() {
                     // Figma 279:169 (Group 152): 67×67 export of the circle (1px #da2220 ring + centred red
                     // radial glow) with the 47×47 butterfly 10px inset, rendered at its exact size.
                     <Image
-                      src="/images/voxx/nav-gift-button.png"
+                      src="/images/voxx/nav-gift-voxx.png"
                       alt=""
                       width={GIFT_SIZE * 3}
                       height={GIFT_SIZE * 3}
-                      className="anim-heart-pulse absolute top-0 left-1/2 size-[67px] -translate-x-1/2"
+                      className="anim-heart-pulse absolute left-1/2 -translate-x-1/2"
+                      style={{
+                        top: -GIFT_ART_PAD,
+                        width: GIFT_ART_SIZE,
+                        height: GIFT_ART_SIZE,
+                      }}
                       priority
                     />
                   ) : (

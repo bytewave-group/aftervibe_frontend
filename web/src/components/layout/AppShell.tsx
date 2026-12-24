@@ -10,7 +10,7 @@ import { usePathname } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 
 const HOME_SCROLL_PAD =
-  "pb-[calc(103px+env(safe-area-inset-bottom)+16px)]";
+  "pb-[calc(77px+env(safe-area-inset-bottom)+16px)]";
 const PAGE_PAD = "pb-[max(20px,env(safe-area-inset-bottom))]";
 
 function ShellFrame({ children }: { children: ReactNode }) {
