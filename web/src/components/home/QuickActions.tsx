@@ -59,7 +59,7 @@ const CARD_CLASS =
   "anim-press relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-[10px] no-underline";
 
 const CARD_STYLE: CSSProperties = {
-  aspectRatio: "90 / 93",
+  aspectRatio: "16 / 10",
   border: "1px solid #2c0706",
   boxShadow: "0px 4px 4px 0px #65000f80",
   background: "#000",
@@ -80,7 +80,7 @@ function ActionCard({ action, index }: { action: QuickAction & { label: string }
           animationDelay: `${index * 65}ms`,
         }}
       >
-        <Image src={art.src} alt="" fill sizes="56px" className="object-cover" />
+        <Image src={art.src} alt="" fill sizes="(max-width: 440px) 30vw, 120px" className="object-cover" />
       </span>
       <span
         aria-hidden="true"
@@ -154,7 +154,7 @@ export function QuickActions({ actions, ariaLabel }: QuickActionsProps) {
     );
 
   return (
-    <nav className="mt-[15px] flex items-start gap-[16px] px-[16px]" aria-label={ariaLabel}>
+    <nav className="mt-[15px] grid grid-cols-2 items-start gap-[16px] px-[16px]" aria-label={ariaLabel}>
       {actions.map(card)}
     </nav>
   );

@@ -14,24 +14,65 @@ import { PageMain } from "@/components/layout/AppShell";
 import { useInstantNav } from "@/components/navigation/instant-nav";
 import { NAV_FORWARD } from "@/components/navigation/nav-direction";
 import { useTranslations } from "@/i18n/locale-provider";
+import { apiGet } from "@/lib/api/browser";
 import type { GiftRecipientType, GiftStaff } from "@/lib/mock/gifts";
 import { STAFF_PLACEHOLDER_AVATAR } from "@/lib/mock/gifts";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { FIGMA_SOLID_PAGE_BG } from "@/lib/figma-backgrounds";
 
-function matchesQuery(staff: GiftStaff, query: string): boolean {
+const MIN_SEARCH_LENGTH = 3;
+
+/** Staff code by staff id, read from GET /api/customer/staff (extra "code" field). */
+type StaffCodeMap = Record<number, string>;
+
+type StaffCodeResponse = {
+  staffs?: { id?: number | string; code?: string | null }[];
+  staff?: { id?: number | string; code?: string | null }[];
+  data?: { id?: number | string; code?: string | null }[];
+};
+
+async function loadStaffCodes(): Promise<StaffCodeMap> {
+  const payload = await apiGet<StaffCodeResponse>("/api/customer/staff", "required");
+  const rows = Array.isArray(payload.staffs)
+    ? payload.staffs
+    : Array.isArray(payload.staff)
+      ? payload.staff
+      : Array.isArray(payload.data)
+        ? payload.data
+        : [];
+  const codes: StaffCodeMap = {};
+  for (const row of rows) {
+    const id = Number(row?.id);
+    const code = typeof row?.code === "string" ? row.code.trim() : "";
+    if (Number.isFinite(id) && code) codes[id] = code;
+  }
+  return codes;
+}
+
+function staffCode(staff: GiftStaff, codes: StaffCodeMap): string {
+  return codes[staff.id] ?? "";
+}
+
+function matchesQuery(staff: GiftStaff, query: string, code = ""): boolean {
   const q = query.trim().toLowerCase();
   if (!q) return true;
-  return staff.number.toLowerCase().includes(q) || staff.name.toLowerCase().includes(q);
+  return (
+    staff.number.toLowerCase().includes(q) ||
+    staff.name.toLowerCase().includes(q) ||
+    (code !== "" && code.toLowerCase().includes(q))
+  );
 }
 
 function StaffAvatar({
   staff,
   ring = false,
+  subtitle,
   onSelect,
 }: {
   staff: GiftStaff;
   ring?: boolean;
+  /** Second line under the name. Defaults to staff.number (username). */
+  subtitle?: string;
   onSelect: (staff: GiftStaff) => void;
 }) {
   const position =
@@ -65,7 +106,7 @@ function StaffAvatar({
         {staff.name}
       </span>
       <span className="w-full truncate text-center text-[10px] leading-tight text-white/50">
-        {staff.number}
+        {subtitle ?? staff.number}
       </span>
     </button>
   );
@@ -88,6 +129,22 @@ export function StaffSelectClient({
   const [query, setQuery] = useState("");
   const localRecents = useRecentStaff();
   const localCustomerRecents = useRecentCustomers();
+  // Staff tab shows and searches the staff code. If codes cannot be loaded, fall back to username.
+  const [staffCodes, setStaffCodes] = useState<StaffCodeMap>({});
+
+  useEffect(() => {
+    let cancelled = false;
+    void loadStaffCodes()
+      .then((codes) => {
+        if (!cancelled) setStaffCodes(codes);
+      })
+      .catch(() => {
+        // Keep the username fallback; the page itself still works.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const isCustomerTab = tab === "customer";
   const people = isCustomerTab ? customers : staffs;
@@ -98,12 +155,22 @@ export function StaffSelectClient({
         : mergeRecentStaff(recents, localRecents),
     [isCustomerTab, customerRecents, localCustomerRecents, recents, localRecents],
   );
-  const hasQuery = query.trim().length > 0;
+  // Search only starts once at least 3 characters are typed (a Chinese character counts as one).
+  const hasQuery = Array.from(query.trim()).length >= MIN_SEARCH_LENGTH;
   // Staff tab: no list until the customer searches by number or name.
   const awaitingStaffSearch = !isCustomerTab && !hasQuery;
   const filtered = useMemo(
-    () => (awaitingStaffSearch ? [] : people.filter((person) => matchesQuery(person, query))),
-    [awaitingStaffSearch, people, query],
+    () =>
+      awaitingStaffSearch
+        ? []
+        : people.filter((person) =>
+            matchesQuery(
+              person,
+              hasQuery ? query : "",
+              isCustomerTab ? "" : staffCode(person, staffCodes),
+            ),
+          ),
+    [awaitingStaffSearch, hasQuery, isCustomerTab, people, query, staffCodes],
   );
   // History is only kept for the customer tab.
   const showHistory = isCustomerTab && !hasQuery && history.length > 0;
@@ -167,12 +234,17 @@ export function StaffSelectClient({
               <h2 className="mb-3 text-[14px] font-bold text-white">
                 {t("gifts.history")}
               </h2>
-              <div className="grid grid-cols-4 gap-x-3">
+              <div className="grid grid-cols-3 gap-x-3">
                 {history.map((person) => (
                   <StaffAvatar
                     key={`recent-${tab}-${person.id}`}
                     staff={person}
                     ring
+                    subtitle={
+                      isCustomerTab
+                        ? undefined
+                        : staffCode(person, staffCodes) || person.number
+                    }
                     onSelect={openRecipient}
                   />
                 ))}
@@ -189,11 +261,16 @@ export function StaffSelectClient({
                 {t(isCustomerTab ? "gifts.emptyCustomers" : "gifts.emptyStaff")}
               </p>
             ) : (
-              <div className="grid grid-cols-4 gap-x-3 gap-y-5">
+              <div className="grid grid-cols-3 gap-x-3 gap-y-5">
                 {filtered.map((person) => (
                   <StaffAvatar
                     key={`${tab}-${person.id}`}
                     staff={person}
+                    subtitle={
+                      isCustomerTab
+                        ? undefined
+                        : staffCode(person, staffCodes) || person.number
+                    }
                     onSelect={openRecipient}
                   />
                 ))}

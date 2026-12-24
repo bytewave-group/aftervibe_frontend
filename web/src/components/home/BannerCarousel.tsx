@@ -69,9 +69,9 @@ export function BannerCarousel({ banners }: BannerCarouselProps) {
   if (count === 0) return null;
 
   return (
-    <section className="px-[16px]" aria-roledescription="carousel" aria-label={t("home.bannerAria")}>
+    <section aria-roledescription="carousel" aria-label={t("home.bannerAria")}>
       <div
-        className="relative aspect-[408/230] w-full touch-pan-y overflow-hidden rounded-[10px] shadow-[0px_2px_3.5px_0px_rgba(0,0,0,0.1)]"
+        className="relative aspect-[408/230] w-full touch-pan-y overflow-hidden shadow-[0px_2px_3.5px_0px_rgba(0,0,0,0.1)]"
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerCancel}
@@ -87,7 +87,7 @@ export function BannerCarousel({ banners }: BannerCarouselProps) {
                 src={banner.image}
                 alt={banner.alt}
                 fill
-                sizes="(max-width: 440px) 100vw, 408px"
+                sizes="(max-width: 440px) 100vw, 440px"
                 className="object-cover"
                 priority={bannerIndex === 0}
                 draggable={false}
