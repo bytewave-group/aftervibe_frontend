@@ -6,7 +6,6 @@ import { useNavTrigger, usePrefetch } from "@/components/navigation/instant-nav"
 import { NAV_FORWARD } from "@/components/navigation/nav-direction";
 import { useNavDirection } from "@/components/navigation/NavDirectionProvider";
 import { useTranslations } from "@/i18n/locale-provider";
-import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 
 /** Figma 279:127 header: logo (70×38), rankings pill (227×38) and bell button (38×38), all #181316. */
@@ -49,22 +48,14 @@ function NavIconButton({
   );
 }
 
-/** Home header: logo, the tonight-rankings marquee pill (passed in) and the notifications bell. */
+/** Home header: the tonight-rankings marquee pill (passed in) and the notifications bell. */
 export function TopBar({ marquee }: { marquee: ReactNode }) {
   const t = useTranslations();
 
   return (
     <header className="relative z-20 px-[16px] pt-[15px] pb-[15px] [padding-top:max(15px,env(safe-area-inset-top))]">
       <div className="flex h-[38px] items-center">
-        <Image
-          src="/images/voxx/logo.png"
-          alt="VOXX"
-          width={70}
-          height={38}
-          className="pointer-events-none ml-[19px] h-[38px] w-[70px] shrink-0 object-cover"
-          priority
-        />
-        <div className="ml-auto h-[38px] min-w-0" style={{ width: 227, maxWidth: "calc(100% - 152px)" }}>
+        <div className="h-[38px] min-w-0 flex-1">
           {marquee}
         </div>
         <NavIconButton

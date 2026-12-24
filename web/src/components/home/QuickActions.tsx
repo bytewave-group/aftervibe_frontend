@@ -23,34 +23,34 @@ const ART: Record<
 > = {
   checkin: {
     src: "/images/voxx/action-checkin.png",
-    left: "27.93%",
-    top: "30.84%",
-    width: "44.14%",
-    height: "64.49%",
+    left: "19.48%",
+    top: "35.75%",
+    width: "60.8%",
+    height: "58.84%",
     wash: "#da222059",
   },
   spin: {
     src: "/images/voxx/action-spin.png",
-    left: "30.55%",
-    top: "30.84%",
-    width: "38.90%",
-    height: "64.49%",
+    left: "18.1%",
+    top: "34.98%",
+    width: "62.71%",
+    height: "60.68%",
     wash: "#da22204d",
   },
   mall: {
     src: "/images/voxx/action-mall.png",
-    left: "27.93%",
-    top: "30.84%",
-    width: "44.14%",
-    height: "64.49%",
+    left: "20.94%",
+    top: "36.56%",
+    width: "58.42%",
+    height: "56.53%",
     wash: "#da222059",
   },
   inventory: {
     src: "/images/voxx/action-inventory.png",
-    left: "27.93%",
-    top: "30.84%",
-    width: "44.14%",
-    height: "64.49%",
+    left: "21.55%",
+    top: "36.5%",
+    width: "56.4%",
+    height: "54.58%",
     wash: "#da222059",
   },
 };
@@ -59,7 +59,7 @@ const CARD_CLASS =
   "anim-press relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-[10px] no-underline";
 
 const CARD_STYLE: CSSProperties = {
-  aspectRatio: "16 / 10",
+  aspectRatio: "90 / 93",
   border: "1px solid #2c0706",
   boxShadow: "0px 4px 4px 0px #65000f80",
   background: "#000",
@@ -97,12 +97,7 @@ function ActionCard({ action, index }: { action: QuickAction & { label: string }
       >
         <span
           className="text-[12px] leading-none font-bold whitespace-nowrap"
-          style={{
-            backgroundImage: "linear-gradient(180deg, #fff 40%, rgba(218, 34, 32, 0.4) 100%)",
-            WebkitBackgroundClip: "text",
-            backgroundClip: "text",
-            color: "transparent",
-          }}
+          style={{ color: "#fff" }}
         >
           {action.label}
         </span>
@@ -154,7 +149,7 @@ export function QuickActions({ actions, ariaLabel }: QuickActionsProps) {
     );
 
   return (
-    <nav className="mt-[15px] grid grid-cols-2 items-start gap-[16px] px-[16px]" aria-label={ariaLabel}>
+    <nav className="mt-[15px] flex items-start gap-[16px] px-[16px]" aria-label={ariaLabel}>
       {actions.map(card)}
     </nav>
   );

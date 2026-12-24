@@ -281,15 +281,7 @@ export function HomeTopBarSkeleton() {
   return (
     <header className="relative z-20 px-[16px] pt-[15px] pb-[15px] [padding-top:max(15px,env(safe-area-inset-top))]">
       <div className="flex h-[38px] items-center">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/voxx/logo.png"
-          alt="VOXX"
-          width={70}
-          height={38}
-          className="pointer-events-none ml-[19px] h-[38px] w-[70px] shrink-0 object-cover"
-        />
-        <Bone className="ml-auto h-[38px] w-[227px] min-w-0 rounded-[100px]" />
+        <Bone className="h-[38px] min-w-0 flex-1 rounded-[100px]" />
         <Bone className="mr-[8px] ml-[15px] size-[38px] shrink-0 rounded-full" />
       </div>
     </header>
